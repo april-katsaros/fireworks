@@ -1,6 +1,6 @@
 ﻿namespace ShapeLibrary;
 
-public class Colour
+public struct Colour
 {
     public int Red { get; set; }
     public int Green { get; set; }
