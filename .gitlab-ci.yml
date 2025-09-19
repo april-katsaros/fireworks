@@ -1,0 +1,35 @@
+default:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+
+stages:
+  - build
+  - test
+
+build-debug:
+  stage: build
+  script:
+    - dotnet build -c Debug
+
+build-release:
+  stage: build
+  script:
+    - dotnet build -c Release
+    - dotnet publish BouncingBallGame/BouncingBallGame.csproj -c Release -r win-x64 --self-contained false -o artifacts
+    - tar cf game.tar artifacts/
+  artifacts:
+    paths:
+      - ./game.tar
+
+# https://docs.gitlab.com/ci/testing/unit_test_report_examples/
+# run this command in BouncingBallGame project to add dependency: dotnet add package JunitXml.TestLogger --version 6.1.0
+Test:
+  stage: test
+  script:
+    - 'dotnet test --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"'
+  artifacts:
+    when: always
+    paths:
+      - ./**/*test-result.xml
+    reports:
+      junit:
+        - ./**/*test-result.xml
