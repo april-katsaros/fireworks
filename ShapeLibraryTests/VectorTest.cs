@@ -111,4 +111,12 @@ public sealed class VectorTest
         Assert.AreEqual(0.4472, n.X, 0.001);
         Assert.AreEqual(0.8944, n.Y, 0.001);
     }
+
+    [TestMethod]
+    public void TestToString()
+    {
+        Vector v = new Vector(5, 10);
+
+        Assert.AreEqual("v = (5, 10)", v.ToString());
+    }
 }
