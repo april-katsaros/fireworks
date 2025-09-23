@@ -56,6 +56,7 @@ public struct Vector
 
     public static float Magnitude(Vector v)
     {
+        if (v.X == 0 && v.Y == 0) return 0;
         return (float)Math.Sqrt((v.X * v.X) + (v.Y * v.Y));
     }
 
@@ -63,6 +64,8 @@ public struct Vector
     public static Vector Normalize(Vector v)
     {
         float magnitude = Magnitude(v);
+        if (magnitude == 0) throw new DivideByZeroException("Cannot normalize a zero vector");
+
         return new Vector(v.X / magnitude, v.Y / magnitude);
     }
 
