@@ -94,4 +94,21 @@ public sealed class VectorTest
         Assert.AreEqual(1, v2.X);
         Assert.AreEqual(2, v2.Y);
     }
+
+    [TestMethod]
+    public void TestMagnitude()
+    {
+        Vector v = new Vector(5, 10);
+        Assert.AreEqual(11.1803, Vector.Magnitude(v), 0.0001);
+    }
+
+    [TestMethod]
+    public void TestNormalize()
+    {
+        Vector v = new Vector(5, 10);
+        Vector n = Vector.Normalize(v);
+
+        Assert.AreEqual(0.4472, n.X, 0.001);
+        Assert.AreEqual(0.8944, n.Y, 0.001);
+    }
 }
