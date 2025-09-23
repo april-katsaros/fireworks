@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Intrinsics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,44 +12,53 @@ public struct Vector
     public float X { get; }
     public float Y { get; }
 
+    public Vector(float x, float y)
+    {
+        X = x;
+        Y = y;
+    }
+
     public Vector(Vector v)
     {
-
+        X = v.X;
+        Y = v.Y;
     }
 
     public static Vector operator +(Vector v1, Vector v2)
     {
-
+        return new Vector(v1.X + v2.X,  v1.Y + v2.Y);
     }
 
     public static Vector operator -(Vector v1, Vector v2)
     {
-
+        return new Vector(v1.X - v2.X, v1.Y - v2.Y);
     }
 
-    public static Vector operator *(Vector v1, int scalar)
+    public static Vector operator *(Vector v, float scalar)
     {
-
+        return new Vector(v.X * scalar, v.Y * scalar);
     }
 
-    public static Vector operator /(Vector v1, int scalar)
+    public static Vector operator /(Vector v, float scalar)
     {
-
+        return new Vector(v.X / scalar, v.Y / scalar);
     }
 
-    public static void Magnitude()
+    public static float Magnitude(Vector v)
     {
-
+        return (float)Math.Sqrt((v.X * v.X) + (v.Y * v.Y));
     }
 
-    public static void Normalize()
+    // return vector with magnitude of 1
+    public static Vector Normalize(Vector v)
     {
-
+        float magnitude = Magnitude(v);
+        return new Vector(v.X / magnitude, v.Y / magnitude);
     }
 
     public override string ToString()
     {
-
+        return $"v = ({X}, {Y})";
     }
 
 }
