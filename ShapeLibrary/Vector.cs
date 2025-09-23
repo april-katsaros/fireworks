@@ -44,6 +44,7 @@ public struct Vector
         return new Vector(v.X / scalar, v.Y / scalar);
     }
 
+
     public static float Magnitude(Vector v)
     {
         return (float)Math.Sqrt((v.X * v.X) + (v.Y * v.Y));
