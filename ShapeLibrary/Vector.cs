@@ -49,11 +49,6 @@ public struct Vector
         return new Vector(v.X / scalar, v.Y / scalar);
     }
 
-    public static Vector operator /(float scalar, Vector v)
-    {
-        return v / scalar;
-    }
-
     public static float Magnitude(Vector v)
     {
         if (v.X == 0 && v.Y == 0) return 0;

@@ -86,16 +86,6 @@ public sealed class VectorTest
     }
 
     [TestMethod]
-    public void TestDivide_ScalarFirst()
-    {
-        Vector v1 = new Vector(10, 20);
-        Vector v2 = 10 / v1;
-
-        Assert.AreEqual(1, v2.X);
-        Assert.AreEqual(2, v2.Y);
-    }
-
-    [TestMethod]
     public void TestMagnitude_ValidInput()
     {
         Vector v = new Vector(5, 10);
