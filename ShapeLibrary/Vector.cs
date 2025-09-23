@@ -39,11 +39,20 @@ public struct Vector
         return new Vector(v.X * scalar, v.Y * scalar);
     }
 
+    public static Vector operator *(float scalar, Vector v)
+    {
+        return v * scalar;
+    }
+
     public static Vector operator /(Vector v, float scalar)
     {
         return new Vector(v.X / scalar, v.Y / scalar);
     }
 
+    public static Vector operator /(float scalar, Vector v)
+    {
+        return v / scalar;
+    }
 
     public static float Magnitude(Vector v)
     {

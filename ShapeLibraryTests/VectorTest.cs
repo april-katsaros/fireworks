@@ -56,7 +56,7 @@ public sealed class VectorTest
     }
 
     [TestMethod]
-    public void TestMultiply()
+    public void TestMultiply_VectorFirst()
     {
         Vector v1 = new Vector(1, 2);
         Vector v2 = v1 * 10;
@@ -66,10 +66,30 @@ public sealed class VectorTest
     }
 
     [TestMethod]
-    public void TestDivide()
+    public void TestMultiply_ScalarFirst()
+    {
+        Vector v1 = new Vector(1, 2);
+        Vector v2 = 10 * v1;
+
+        Assert.AreEqual(10, v2.X);
+        Assert.AreEqual(20, v2.Y);
+    }
+
+    [TestMethod]
+    public void TestDivide_VectorFirst()
     {
         Vector v1 = new Vector(10, 20);
         Vector v2 = v1 / 10;
+
+        Assert.AreEqual(1, v2.X);
+        Assert.AreEqual(2, v2.Y);
+    }
+
+    [TestMethod]
+    public void TestDivide_ScalarFirst()
+    {
+        Vector v1 = new Vector(10, 20);
+        Vector v2 = 10 / v1;
 
         Assert.AreEqual(1, v2.X);
         Assert.AreEqual(2, v2.Y);
