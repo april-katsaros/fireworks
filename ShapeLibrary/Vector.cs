@@ -58,9 +58,9 @@ public struct Vector
     // return vector with magnitude of 1
     public static Vector Normalize(Vector v)
     {
-        float magnitude = Magnitude(v);
-        if (magnitude == 0) throw new DivideByZeroException("Cannot normalize a zero vector");
+        if (v.X == 0 && v.Y == 0) return v;
 
+        float magnitude = Magnitude(v);
         return new Vector(v.X / magnitude, v.Y / magnitude);
     }
 

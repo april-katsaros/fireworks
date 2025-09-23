@@ -110,12 +110,13 @@ public sealed class VectorTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(DivideByZeroException),
-        "Cannot normalize a zero vector")]
     public void TestNormalize_ZeroVector()
     {
         Vector v = new Vector(0, 0);
         Vector n = Vector.Normalize(v);
+
+        Assert.AreEqual(0, n.X);
+        Assert.AreEqual(0, n.Y);
     }
 
     [TestMethod]
