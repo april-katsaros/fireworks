@@ -17,8 +17,9 @@ namespace ShapeLibrary
 
         public float Height { get; }
         public List<Vector> Vertices => GetVertices();
+        public Colour Colour { get; }
 
-        public Rectangle(float x, float y, float width, float height)
+        public Rectangle(float x, float y, float width, float height, Colour colour)
         {
             X = x;
             Y = y;
@@ -28,7 +29,7 @@ namespace ShapeLibrary
             }
             Width = width;
             Height = height;
-
+            Colour = colour;
         }
 
         public List<Vector> GetVertices()
@@ -40,6 +41,5 @@ namespace ShapeLibrary
 
             return new List<Vector>() { v0, v1, v2, v3 };
         }
-        public Colour Colour => throw new NotImplementedException();
     }
 }

@@ -13,7 +13,7 @@ public sealed class RectangleTest
     [TestMethod]
     public void TestConstructor_Valid()
     {
-        Rectangle rectangle = new Rectangle(25, 50, 75, 100);
+        Rectangle rectangle = new Rectangle(25, 50, 75, 100, new Colour(255, 255, 255));
 
         Assert.IsNotNull(rectangle);
         Assert.AreEqual(25, rectangle.X);
@@ -27,13 +27,13 @@ public sealed class RectangleTest
         "Width and height of the reactangle cannot be 0")]
     public void TestConstructor_Invalid()
     {
-        Rectangle rectangle = new Rectangle(25, 50, -75, -100);
+        Rectangle rectangle = new Rectangle(25, 50, -75, -100, new Colour(255, 255, 255));
     }
 
     [TestMethod]
     public void TestGetVertices_Positive()
     {
-        Rectangle rectangle = new Rectangle(50, 50, 100, 100);
+        Rectangle rectangle = new Rectangle(50, 50, 100, 100, new Colour(255, 255, 255));
         List<Vector> vertices = rectangle.Vertices;
 
         Assert.AreEqual(4, vertices.Count);
@@ -46,7 +46,7 @@ public sealed class RectangleTest
     [TestMethod]
     public void TestGetVertices_Negative()
     {
-        Rectangle rectangle = new Rectangle(-100, -100, 50, 50);
+        Rectangle rectangle = new Rectangle(-100, -100, 50, 50, new Colour(255, 255, 255));
         List<Vector> vertices = rectangle.Vertices;
 
         Assert.AreEqual(4, vertices.Count);
