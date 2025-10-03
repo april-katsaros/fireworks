@@ -24,7 +24,7 @@ public sealed class RectangleTest
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
-        "Width and height of the reactangle cannot be 0")]
+        "Width and height of the rectangle cannot be 0")]
     public void TestConstructor_Invalid()
     {
         Rectangle rectangle = new Rectangle(25, 50, -75, -100, new Colour(255, 255, 255));
