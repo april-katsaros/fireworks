@@ -32,7 +32,7 @@ namespace ShapeLibrary
 
                     _vertices = new List<Vector>() { v0, v1, v2, v3 };
                 }
-                return _vertices
+                return _vertices;
             }
         }
 
