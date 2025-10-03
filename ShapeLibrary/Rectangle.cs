@@ -16,7 +16,26 @@ namespace ShapeLibrary
         public float Width { get; }
 
         public float Height { get; }
-        public List<Vector> Vertices => GetVertices();
+
+        private List<Vector> _vertices = null;
+
+        public List<Vector> Vertices
+        {
+            get
+            {
+                if (_vertices == null)
+                {
+                    Vector v0 = new Vector(X, Y);
+                    Vector v1 = new Vector(X + Width, Y);
+                    Vector v2 = new Vector(X + Width, Y + Height);
+                    Vector v3 = new Vector(X, Y + Height);
+
+                    _vertices = new List<Vector>() { v0, v1, v2, v3 };
+                }
+                return _vertices
+            }
+        }
+
         public Colour Colour { get; }
 
         public Rectangle(float x, float y, float width, float height, Colour colour)
@@ -30,16 +49,6 @@ namespace ShapeLibrary
             Width = width;
             Height = height;
             Colour = colour;
-        }
-
-        public List<Vector> GetVertices()
-        {
-            Vector v0 = new Vector(X, Y);
-            Vector v1 = new Vector(X + Width, Y);
-            Vector v2 = new Vector(X + Width, Y + Height);
-            Vector v3 = new Vector(X, Y + Height);
-
-            return new List<Vector>() { v0, v1, v2, v3 };
         }
     }
 }
