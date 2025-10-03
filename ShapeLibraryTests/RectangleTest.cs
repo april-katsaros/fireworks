@@ -11,6 +11,26 @@ namespace ShapeLibraryTests;
 public sealed class RectangleTest
 {
     [TestMethod]
+    public void TestConstructor_Valid()
+    {
+        Rectangle rectangle = new Rectangle(25, 50, 75, 100);
+
+        Assert.IsNotNull(rectangle);
+        Assert.AreEqual(25, rectangle.X);
+        Assert.AreEqual(50, rectangle.Y);
+        Assert.AreEqual(75, rectangle.Width);
+        Assert.AreEqual(100, rectangle.Height);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+        "Width and height of the reactangle cannot be 0")]
+    public void TestConstructor_Invalid()
+    {
+        Rectangle rectangle = new Rectangle(25, 50, -75, -100);
+    }
+
+    [TestMethod]
     public void TestGetVertices_Positive()
     {
         Rectangle rectangle = new Rectangle(50, 50, 100, 100);
