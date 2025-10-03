@@ -1,12 +1,45 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Intrinsics;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace ShapeLibrary
 {
-    internal class Rectangle
+    public class Rectangle : IRectangle
     {
+        public float X { get; }
+
+        public float Y { get; }
+
+        public float Width { get; }
+
+        public float Height { get; }
+        public List<Vector> Vertices => GetVertices();
+
+        public Rectangle(float x, float y, float width, float height)
+        {
+            X = x;
+            Y = y;
+            if (width <= 0 || height <= 0)
+            {
+                throw new ArgumentOutOfRangeException("Width and height of the reactangle cannot be 0");
+            }
+            Width = width;
+            Height = height;
+
+        }
+
+        public List<Vector> GetVertices()
+        {
+            Vector v0 = new Vector(X, Y);
+            Vector v1 = new Vector(X + Width, Y);
+            Vector v2 = new Vector(X + Width, Y + Height);
+            Vector v3 = new Vector(X, Y + Height);
+
+            return new List<Vector>() { v0, v1, v2, v3 };
+        }
+        public Colour Colour => throw new NotImplementedException();
     }
 }
