@@ -4,9 +4,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShapeLibrary
+namespace ShapeLibrary;
+
+internal class Circle
 {
-    internal class Circle
+    public float Radius { get; }
+    public Vector Center { get; }
+    public Colour Colour { get; }
+    private List<Vector> _vertices = null;
+    public List<Vector> Vertices
     {
+        get
+        {
+            if (_vertices == null)
+            {
+                _vertices = new List<Vector>();
+                int NUM_OF_POINTS = 6;
+                float ANGLE_BETWEEN_POINTS = 2 * (float)(Math.PI) / NUM_OF_POINTS;
+                for (int i = 0; i < NUM_OF_POINTS; i++)
+                {
+                    float xi = Center.X + 50 * (float)(Math.Cos(i * ANGLE_BETWEEN_POINTS));
+                    float yi = Center.Y + 50 * (float)(Math.Sin(i * ANGLE_BETWEEN_POINTS));
+                    _vertices.Add(new Vector(xi, yi));
+                }
+            }
+            return _vertices;
+        }
+    }
+
+    public Circle(float x, float y, float radius, Colour colour)
+    {
+        Center = new Vector(x, y);
+        Radius = radius;
+        Colour = colour;
     }
 }
