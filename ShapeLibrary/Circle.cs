@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ShapeLibrary;
 
-internal class Circle
+internal class Circle : ICircle
 {
     public float Radius { get; }
     public Vector Center { get; }
