@@ -19,12 +19,12 @@ internal class Circle : ICircle
             if (_vertices == null)
             {
                 _vertices = new List<Vector>();
-                int NUM_OF_POINTS = 6;
+                int NUM_OF_POINTS = 36;
                 float ANGLE_BETWEEN_POINTS = 2 * (float)(Math.PI) / NUM_OF_POINTS;
                 for (int i = 0; i < NUM_OF_POINTS; i++)
                 {
-                    float xi = Center.X + 50 * (float)(Math.Cos(i * ANGLE_BETWEEN_POINTS));
-                    float yi = Center.Y + 50 * (float)(Math.Sin(i * ANGLE_BETWEEN_POINTS));
+                    float xi = Center.X + Radius * (float)(Math.Cos(i * ANGLE_BETWEEN_POINTS));
+                    float yi = Center.Y + Radius * (float)(Math.Sin(i * ANGLE_BETWEEN_POINTS));
                     _vertices.Add(new Vector(xi, yi));
                 }
             }
