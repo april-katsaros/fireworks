@@ -12,6 +12,9 @@ internal class Circle : ICircle
 {
     public float Radius { get; }
     public Vector Center { get; }
+    private const double _angle = 2 * Math.PI;
+    private const int _numOfPoints = 36;
+
     public Colour Colour { get; }
     private List<Vector> _vertices = null;
     public List<Vector> Vertices
@@ -21,12 +24,12 @@ internal class Circle : ICircle
             if (_vertices == null)
             {
                 _vertices = new List<Vector>();
-                int NUM_OF_POINTS = 36;
-                float ANGLE_BETWEEN_POINTS = 2 * (float)(Math.PI) / NUM_OF_POINTS;
-                for (int i = 0; i < NUM_OF_POINTS; i++)
+                double q = _angle / _numOfPoints;
+                for (int i = 0; i < _numOfPoints; i++)
                 {
-                    float xi = Center.X + Radius * (float)(Math.Cos(i * ANGLE_BETWEEN_POINTS));
-                    float yi = Center.Y + Radius * (float)(Math.Sin(i * ANGLE_BETWEEN_POINTS));
+                    double qi = i * q;
+                    float xi = Center.X + Radius * (float)Math.Cos(qi);
+                    float yi = Center.Y + Radius * (float)Math.Sin(qi);
                     _vertices.Add(new Vector(xi, yi));
                 }
             }
