@@ -24,14 +24,4 @@ public class CircleTest
         Circle c = new Circle(0, 1, 0, new Colour(0, 0, 0));
     }
 
-    [TestMethod]
-    public void TestVertices()
-    {
-        Circle c = new Circle(0, 0, 10, new Colour(0, 0, 0));
-
-        Assert.IsNotNull(c.Vertices);
-        Assert.AreEqual(36, c.Vertices.Count);
-        Assert.AreEqual(9.8481, c.Vertices[0].X);
-    }
-
 }

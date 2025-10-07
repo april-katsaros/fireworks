@@ -22,7 +22,7 @@ internal class Circle : ICircle
             {
                 _vertices = new List<Vector>();
                 int NUM_OF_POINTS = 36;
-                double ANGLE_BETWEEN_POINTS = 2 * (double)(Math.PI) / (double)NUM_OF_POINTS;
+                float ANGLE_BETWEEN_POINTS = 2 * (float)(Math.PI) / NUM_OF_POINTS;
                 for (int i = 0; i < NUM_OF_POINTS; i++)
                 {
                     float xi = Center.X + Radius * (float)(Math.Cos(i * ANGLE_BETWEEN_POINTS));
