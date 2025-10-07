@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
+[assembly: InternalsVisibleTo("ShapeLibraryTests")]
 namespace ShapeLibrary;
 
 internal class Circle : ICircle
@@ -35,6 +37,10 @@ internal class Circle : ICircle
     public Circle(float x, float y, float radius, Colour colour)
     {
         Center = new Vector(x, y);
+        if (radius <= 0)
+        {
+            throw new ArgumentOutOfRangeException("Radius of the circle must be greater than zero");
+        }
         Radius = radius;
         Colour = colour;
     }
