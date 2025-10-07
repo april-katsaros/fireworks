@@ -61,8 +61,11 @@ public class FireworksSimulatorGame : Game
     protected override void Update(GameTime gameTime)
     {
         _customKeyboard.Update();
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || _customKeyboard.IsKeyClicked(Keys.Escape))
+        {
             Exit();
+
+        }
 
         // TODO: Add your update logic here
         _customMouse.Update();
