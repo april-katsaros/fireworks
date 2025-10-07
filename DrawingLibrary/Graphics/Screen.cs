@@ -25,7 +25,7 @@ namespace DrawingLibrary.Graphics
 
         public Rectangle CalculateDestinationRectangle()
         {
-            int aspectRatio = Width / Height;
+            double aspectRatio = Width / Height;
             int scaledWidth;
             int scaledHeight;
             int windowWidth = _renderTarget.GraphicsDevice.Viewport.Width;
@@ -35,7 +35,7 @@ namespace DrawingLibrary.Graphics
 
             if (windowWidth > windowHeight)
             {
-                scaledWidth = windowHeight * aspectRatio;
+                scaledWidth = (int)(windowHeight * aspectRatio);
                 scaledHeight = windowHeight;
                 xCoord = (windowWidth - scaledWidth) / 2;
                 yCoord = 0;
@@ -43,7 +43,7 @@ namespace DrawingLibrary.Graphics
             else
             {
                 scaledWidth = windowWidth;
-                scaledHeight = windowWidth / aspectRatio;
+                scaledHeight = (int)(windowWidth / aspectRatio);
                 xCoord = 0;
                 yCoord = (windowHeight - scaledHeight) / 2;
             }
