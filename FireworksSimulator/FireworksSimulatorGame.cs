@@ -74,13 +74,18 @@ public class FireworksSimulatorGame : Game
         {
             if (screenPosition != null)
             {
+                _screen.Set();
                 _circles.Add(ShapesFactory.CreateCircle(screenPosition.Value.X, screenPosition.Value.Y, _radius, new Colour(255, 0, 0)));
+                _screen.UnSet();
             }
         }
         if (_customMouse.IsRightButtonClicked())
         {
-            if (screenPosition != null) { 
+            if (screenPosition != null) {
+                _screen.Set();
                 _rectangles.Add(ShapesFactory.CreateRectangle(screenPosition.Value.X, screenPosition.Value.Y, _width, _height, new Colour(0, 0, 255)));
+                _screen.UnSet();
+
             }
         }
         if (_customMouse.IsMiddleButtonClicked())
@@ -96,18 +101,16 @@ public class FireworksSimulatorGame : Game
         // TODO: Add your drawing code here
         _screen.Set();
         GraphicsDevice.Clear(Color.CornflowerBlue);
+        _shapesRenderer.Begin();
         foreach (var circle in _circles)
         {
-            _shapesRenderer.Begin();
             _shapesRenderer.DrawShape(circle, 1f);
-            _shapesRenderer.End();
         }
         foreach (var rectangle in _rectangles)
         {
-            _shapesRenderer.Begin();
             _shapesRenderer.DrawShape(rectangle, 1f);
-            _shapesRenderer.End();
         }
+        _shapesRenderer.End();
         _screen.UnSet();
         _screen.Present(_spritesRenderer);
         base.Draw(gameTime);
