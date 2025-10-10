@@ -1,0 +1,118 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using DrawingLibrary.Graphics;
+using DrawingLibrary.Input;
+using DrawingLib.Graphics;
+using ShapeLibrary;
+using System.Collections.Generic;
+using System.Net.Http.Headers;
+
+namespace FireworksSimulator;
+
+public class FireworksSimulatorGame : Game
+{
+    private GraphicsDeviceManager _graphics;
+    private SpriteBatch _spriteBatch;
+    private ShapesRenderer _shapesRenderer;
+    private SpritesRenderer _spritesRenderer;
+    private Screen _screen;
+    private RenderTarget2D _renderTarget;
+    private CustomMouse _customMouse;
+    private CustomKeyboard _customKeyboard;
+    private List<ICircle> _circles;
+    private List<IRectangle> _rectangles;
+    private float _radius;
+    private float _width;
+    private float _height;
+    public FireworksSimulatorGame()
+    {
+        _graphics = new GraphicsDeviceManager(this);
+        Content.RootDirectory = "Content";
+        IsMouseVisible = true;
+        Window.AllowUserResizing = true;
+        _customMouse = CustomMouse.Instance;
+        _customKeyboard= CustomKeyboard.Instance;
+        _circles = new List<ICircle>();
+        _rectangles = new List<IRectangle>();
+        _width = 50;
+        _height = 20;
+        _radius = 12;
+    }
+
+    protected override void Initialize()
+    {
+        // TODO: Add your initialization logic here
+        _renderTarget = new RenderTarget2D(_graphics.GraphicsDevice, 640, 480);
+        _screen = new Screen(_renderTarget);
+        _shapesRenderer = new ShapesRenderer(_graphics.GraphicsDevice);
+        _spritesRenderer = new SpritesRenderer(_graphics.GraphicsDevice);
+        base.Initialize();
+    }
+
+    protected override void LoadContent()
+    {
+        _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+        // TODO: use this.Content to load your game content here
+        
+    }
+
+    protected override void Update(GameTime gameTime)
+    {
+        _customKeyboard.Update();
+        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || _customKeyboard.IsKeyClicked(Keys.Escape))
+        {
+            Exit();
+
+        }
+
+        // TODO: Add your update logic here
+        _customMouse.Update();
+        Vector2? screenPosition = _customMouse.GetScreenPosition(_screen);
+        if (_customMouse.IsLeftButtonClicked())
+        {
+            if (screenPosition != null)
+            {
+                _screen.Set();
+                _circles.Add(ShapesFactory.CreateCircle(screenPosition.Value.X, screenPosition.Value.Y, _radius, new Colour(255, 0, 0)));
+                _screen.UnSet();
+            }
+        }
+        if (_customMouse.IsRightButtonClicked())
+        {
+            if (screenPosition != null) {
+                _screen.Set();
+                _rectangles.Add(ShapesFactory.CreateRectangle(screenPosition.Value.X, screenPosition.Value.Y, _width, _height, new Colour(0, 0, 255)));
+                _screen.UnSet();
+
+            }
+        }
+        if (_customMouse.IsMiddleButtonClicked())
+        {
+            _circles.Clear();
+            _rectangles.Clear();
+        }
+        base.Update(gameTime);
+    }
+
+    protected override void Draw(GameTime gameTime)
+    {
+        // TODO: Add your drawing code here
+        _screen.Set();
+        GraphicsDevice.Clear(Color.CornflowerBlue);
+        _shapesRenderer.Begin();
+        foreach (var circle in _circles)
+        {
+            _shapesRenderer.DrawShape(circle, 1f);
+        }
+        foreach (var rectangle in _rectangles)
+        {
+            _shapesRenderer.DrawShape(rectangle, 1f);
+        }
+        _shapesRenderer.End();
+        _screen.UnSet();
+        _screen.Present(_spritesRenderer);
+        base.Draw(gameTime);
+    }
+}
