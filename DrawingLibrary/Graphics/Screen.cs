@@ -11,41 +11,39 @@ namespace DrawingLibrary.Graphics
 {
     public class Screen : IScreen
     {
-        public int Height => _renderTarget.Height;
+        public int Height => _renderTarget.GraphicsDevice.Viewport.Height;
 
-        public int Width => _renderTarget.Width;
-
+        public int Width => _renderTarget.GraphicsDevice.Viewport.Width;
+        private double _aspectRatio;
         private RenderTarget2D _renderTarget;
         private bool _isSet;
 
         public Screen(RenderTarget2D renderTarget)
         {
             _renderTarget = renderTarget;
+            _aspectRatio = renderTarget.Width / renderTarget.Height;
         }
 
         public Rectangle CalculateDestinationRectangle()
         {
-            int aspectRatio = Width / Height;
             int scaledWidth;
             int scaledHeight;
-            int windowWidth = _renderTarget.GraphicsDevice.Viewport.Width;
-            int windowHeight = _renderTarget.GraphicsDevice.Viewport.Height;
             int xCoord;
             int yCoord;
 
-            if (windowWidth > windowHeight)
+            if (Width > Height)
             {
-                scaledWidth = windowHeight * aspectRatio;
-                scaledHeight = windowHeight;
-                xCoord = (windowWidth - scaledWidth) / 2;
+                scaledWidth = (int)(Height * _aspectRatio);
+                scaledHeight = Height;
+                xCoord = (Width - scaledWidth) / 2;
                 yCoord = 0;
             }
             else
             {
-                scaledWidth = windowWidth;
-                scaledHeight = windowWidth / aspectRatio;
+                scaledWidth = Width;
+                scaledHeight = (int)(Width / _aspectRatio);
                 xCoord = 0;
-                yCoord = (windowHeight - scaledHeight) / 2;
+                yCoord = (Height - scaledHeight) / 2;
             }
 
             return new Rectangle(xCoord, yCoord, scaledWidth, scaledHeight);
