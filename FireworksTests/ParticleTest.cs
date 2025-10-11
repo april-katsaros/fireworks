@@ -45,7 +45,7 @@ public class ParticleTest
         p.ApplyGravity();
 
         Assert.AreEqual(0, p.Acceleration.X);
-        Assert.AreEqual(0.2f, p.Acceleration.Y);
+        Assert.AreEqual(0.02f, p.Acceleration.Y);
     }
 
     [TestMethod]
@@ -57,5 +57,27 @@ public class ParticleTest
 
         Assert.AreEqual(1, p.Position.X);
         Assert.AreEqual(1, p.Position.Y);
+    }
+
+    [TestMethod]
+    public void TestUpdate()
+    {
+        Particle p = new Particle(10, 10, new Colour(255, 255, 255), 10, new Vector(0, 5));
+
+        p.Update();
+
+        Assert.AreEqual(5.02, p.Velocity.Y, 0.01);
+        Assert.AreEqual(9, p.Lifespan);
+    }
+
+    [TestMethod]
+    public void TestUpdate_NoUpdate()
+    {
+        Particle p = new Particle(10, 10, new Colour(255, 255, 255), 0, new Vector(0, 5));
+
+        p.Update();
+
+        Assert.AreEqual(5, p.Velocity.Y);
+        Assert.AreEqual(0, p.Lifespan);
     }
 }

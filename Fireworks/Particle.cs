@@ -71,7 +71,12 @@ internal class Particle : IParticle
 
     public void Update()
     {
-        // immediately check if particle no longer needs to be updated
+        // set done to true if the lifespan of the particle is complete
+        if (Lifespan <= 0)
+        {
+            Done = true;
+        }
+        // check if particle no longer needs to be updated
         if (Done)
         {
             return;
@@ -80,11 +85,6 @@ internal class Particle : IParticle
         Velocity = Acceleration * _frame + Velocity;
         _frame++;
         Lifespan--;
-        // set done to true if the lifespan of the particle is complete
-        if (Lifespan <= 0)
-        {
-            Done = true;
-        }
         Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, _radius, Colour);
     }
 }
