@@ -12,22 +12,23 @@ namespace Fireworks;
 internal class Particle : IParticle
 {
     public Colour Colour { get; }
-    public float Lifespan { get; }
+    public float Lifespan { get; private set; }
 
     public Vector Acceleration { get; private set; }
 
-    public Vector Velocity { get; }
+    public Vector Velocity { get; private set;  }
 
     public Vector Position { get; private set; }
 
-    public ICircle Circle { get; }
+    public ICircle Circle { get; private set; }
 
-    public bool Done { get; }
+    public bool Done { get; private set; }
 
     private Random _random;
 
     private float _max = 10;
     private float _min = -10;
+    private float _frame = 1;
 
 
     public Particle(float x, float y, Colour colour, float lifespan, Vector? velocity)
@@ -68,6 +69,20 @@ internal class Particle : IParticle
 
     public void Update()
     {
-        throw new NotImplementedException();
+        // immediately check if particle no longer needs to be updated
+        if (Done)
+        {
+            return;
+        }
+        ApplyVelocity(Velocity);
+        Velocity = Acceleration * _frame + Velocity;
+        _frame++;
+        Lifespan--;
+        // set done to true if the lifespan of the particle is complete
+        if (Lifespan <= 0)
+        {
+            Done = true;
+        }
+        Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 5, Colour);
     }
 }
