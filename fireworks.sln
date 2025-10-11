@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksSimulator", "Firew
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DrawingLibrary", "DrawingLibrary\DrawingLibrary.csproj", "{C251432A-8610-4619-B3D3-56129E9C6254}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksTests", "FireworksTests\FireworksTests.csproj", "{12C9DF20-7210-1554-0294-503541E9A64F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,8 +85,23 @@ Global
 		{C251432A-8610-4619-B3D3-56129E9C6254}.Release|x64.Build.0 = Release|Any CPU
 		{C251432A-8610-4619-B3D3-56129E9C6254}.Release|x86.ActiveCfg = Release|Any CPU
 		{C251432A-8610-4619-B3D3-56129E9C6254}.Release|x86.Build.0 = Release|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Debug|x64.Build.0 = Debug|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Debug|x86.Build.0 = Debug|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Release|x64.ActiveCfg = Release|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Release|x64.Build.0 = Release|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Release|x86.ActiveCfg = Release|Any CPU
+		{12C9DF20-7210-1554-0294-503541E9A64F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0BFCFD70-4C50-4925-AB72-BE97A70597FB}
 	EndGlobalSection
 EndGlobal
