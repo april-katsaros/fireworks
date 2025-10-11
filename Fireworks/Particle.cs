@@ -42,7 +42,7 @@ internal class Particle : IParticle
 
     public void ApplyVelocity(Vector velocity)
     {
-        throw new NotImplementedException();
+        Position += velocity;
     }
 
     public void Update()
