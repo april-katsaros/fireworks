@@ -29,9 +29,10 @@ internal class Particle : IParticle
     private float _max = 10;
     private float _min = -10;
     private float _frame = 1;
+    private float _radius = 1;
 
 
-    public Particle(float x, float y, Colour colour, float lifespan, Vector? velocity)
+    public Particle(float x, float y, Colour colour, float lifespan, Vector? velocity = null)
     {
         if (x  < 0 || y < 0)
         {
@@ -44,7 +45,7 @@ internal class Particle : IParticle
             throw new ArgumentOutOfRangeException("Lifespan cannot be negative");
         }
         Lifespan = lifespan;
-        Circle = ShapesFactory.CreateCircle(x, y, 5, colour);
+        Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
 
         _random = new Random();
         if (velocity == null)
@@ -83,6 +84,6 @@ internal class Particle : IParticle
         {
             Done = true;
         }
-        Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 5, Colour);
+        Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, _radius, Colour);
     }
 }

@@ -7,6 +7,7 @@ using DrawingLib.Graphics;
 using ShapeLibrary;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
+using Fireworks;
 
 namespace FireworksSimulator;
 
@@ -21,6 +22,7 @@ public class FireworksSimulatorGame : Game
     private CustomMouse _customMouse;
     private CustomKeyboard _customKeyboard;
     private List<ICircle> _circles;
+    private List<IParticle> _particles;
     private List<IRectangle> _rectangles;
     private float _radius;
     private float _width;
@@ -35,6 +37,7 @@ public class FireworksSimulatorGame : Game
         _customKeyboard= CustomKeyboard.Instance;
         _circles = new List<ICircle>();
         _rectangles = new List<IRectangle>();
+        _particles = new List<IParticle>();
         _width = 50;
         _height = 20;
         _radius = 12;
@@ -76,6 +79,7 @@ public class FireworksSimulatorGame : Game
             {
                 _screen.Set();
                 _circles.Add(ShapesFactory.CreateCircle(screenPosition.Value.X, screenPosition.Value.Y, _radius, new Colour(255, 0, 0)));
+                _particles.Add(ParticlesFactory.CreateParticle(screenPosition.Value.X, screenPosition.Value.Y, new Colour(255, 0, 0), 50));
                 _screen.UnSet();
             }
         }
@@ -93,6 +97,12 @@ public class FireworksSimulatorGame : Game
             _circles.Clear();
             _rectangles.Clear();
         }
+
+        foreach (var particle in _particles)
+        {
+            particle.Update();
+        }
+
         base.Update(gameTime);
     }
 
@@ -105,6 +115,13 @@ public class FireworksSimulatorGame : Game
         foreach (var circle in _circles)
         {
             _shapesRenderer.DrawShape(circle, 1f);
+        }
+        foreach (var particle in _particles)
+        {
+            if (!particle.Done)
+            {
+                _shapesRenderer.DrawShape(particle.Circle, 1f);
+            }
         }
         foreach (var rectangle in _rectangles)
         {
