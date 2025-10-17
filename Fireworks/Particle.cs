@@ -47,7 +47,7 @@ internal class Particle : IParticle
         Lifespan = lifespan;
         Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
         _random = new Random();
-            Velocity = new Vector(0, (float)(_random.NextDouble() / 1) * (_max - _min) + _min);
+        Velocity = new Vector(0, (float)(_random.NextDouble() / 1) * (_max - _min) + _min);
 
         ApplyGravity();
     }
@@ -74,8 +74,8 @@ internal class Particle : IParticle
         {
             return;
         }
-        ApplyVelocity(Velocity);
         Velocity = Acceleration * _frame + Velocity;
+        Position += Velocity;
         _frame++;
         Lifespan--;
         Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, _radius, Colour);

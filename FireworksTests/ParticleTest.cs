@@ -63,6 +63,8 @@ public class ParticleTest
     {
         Particle p = new Particle(10, 10, new Colour(255, 255, 255), 10);
 
+        p.ApplyVelocity(new Vector(0, -p.Velocity.Y));
+        p.ApplyVelocity(new Vector(0, 5));
         p.Update();
 
         Assert.AreEqual(5.02, p.Velocity.Y, 0.01);
@@ -74,9 +76,10 @@ public class ParticleTest
     {
         Particle p = new Particle(10, 10, new Colour(255, 255, 255), 0);
 
+        p.ApplyVelocity(new Vector(0, -p.Velocity.Y));
         p.Update();
 
-        Assert.AreEqual(5, p.Velocity.Y);
+        Assert.AreEqual(0, p.Velocity.Y);
         Assert.AreEqual(0, p.Lifespan);
     }
 }
