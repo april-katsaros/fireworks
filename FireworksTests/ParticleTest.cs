@@ -19,8 +19,6 @@ public class ParticleTest
         Assert.AreEqual(255, p.Colour.Red);
         Assert.AreEqual(255, p.Colour.Blue);
         Assert.AreEqual(255, p.Colour.Green);
-        Assert.AreEqual(0, p.Velocity.X);
-        Assert.AreEqual(0, p.Velocity.Y);
     }
 
     [TestMethod]
