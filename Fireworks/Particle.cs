@@ -59,7 +59,7 @@ internal class Particle : IParticle
 
     public void ApplyVelocity(Vector velocity)
     {
-        Position += velocity;
+        Velocity += velocity;
     }
 
     public void Update()

@@ -51,10 +51,11 @@ public class ParticleTest
     {
         Particle p = new Particle(0, 0, new Colour(255, 255, 255), 10);
 
+        p.ApplyVelocity(new Vector(0, -p.Velocity.Y));
         p.ApplyVelocity(new Vector(1, 1));
 
-        Assert.AreEqual(1, p.Position.X);
-        Assert.AreEqual(1, p.Position.Y);
+        Assert.AreEqual(1, p.Velocity.X);
+        Assert.AreEqual(1, p.Velocity.Y);
     }
 
     [TestMethod]
