@@ -15,10 +15,7 @@ public class ParticleTest
         Assert.AreEqual(0, p.Position.X);
         Assert.AreEqual(1, p.Position.Y);
         Assert.AreEqual(10, p.Lifespan);
-        // testing colour and velocity like this until I override == and !=
-        Assert.AreEqual(255, p.Colour.Red);
-        Assert.AreEqual(255, p.Colour.Blue);
-        Assert.AreEqual(255, p.Colour.Green);
+        Assert.AreEqual(new Colour(255, 255, 255), p.Colour);
     }
 
     [TestMethod]
