@@ -24,7 +24,7 @@ internal class Particle : IParticle
 
     public bool Done { get; private set; }
 
-    private Random _random;
+    private readonly Random _random;
 
     private float _max = 10;
     private float _min = -10;
