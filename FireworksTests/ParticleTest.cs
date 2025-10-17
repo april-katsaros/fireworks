@@ -9,7 +9,7 @@ public class ParticleTest
     [TestMethod]
     public void TestConstructor_ValidInput()
     {
-        Particle p = new Particle(0, 1, new Colour(255, 255, 255), 10, new Vector(0, 0));
+        Particle p = new Particle(0, 1, new Colour(255, 255, 255), 10);
 
         Assert.IsNotNull(p);
         Assert.AreEqual(0, p.Position.X);
@@ -27,20 +27,20 @@ public class ParticleTest
     [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void TestConstructor_InvalidPosition()
     {
-        Particle p = new Particle(-1, -1, new Colour(255, 255, 255), 10, new Vector(0, 0));
+        Particle p = new Particle(-1, -1, new Colour(255, 255, 255), 10);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void TestConstructor_InvalidLifespan()
     {
-        Particle p = new Particle(0, 0, new Colour(255, 255, 255), -10, new Vector(0, 0));
+        Particle p = new Particle(0, 0, new Colour(255, 255, 255), -10);
     }
 
     [TestMethod]
     public void TestApplyGravity()
     {
-        Particle p = new Particle(0, 0, new Colour(255, 255, 255), 10, new Vector(0, 0));
+        Particle p = new Particle(0, 0, new Colour(255, 255, 255), 10);
 
         p.ApplyGravity();
 
@@ -51,7 +51,7 @@ public class ParticleTest
     [TestMethod]
     public void TestApplyVelocity()
     {
-        Particle p = new Particle(0, 0, new Colour(255, 255, 255), 10, new Vector(0, 0));
+        Particle p = new Particle(0, 0, new Colour(255, 255, 255), 10);
 
         p.ApplyVelocity(new Vector(1, 1));
 
@@ -62,7 +62,7 @@ public class ParticleTest
     [TestMethod]
     public void TestUpdate()
     {
-        Particle p = new Particle(10, 10, new Colour(255, 255, 255), 10, new Vector(0, 5));
+        Particle p = new Particle(10, 10, new Colour(255, 255, 255), 10);
 
         p.Update();
 
@@ -73,7 +73,7 @@ public class ParticleTest
     [TestMethod]
     public void TestUpdate_NoUpdate()
     {
-        Particle p = new Particle(10, 10, new Colour(255, 255, 255), 0, new Vector(0, 5));
+        Particle p = new Particle(10, 10, new Colour(255, 255, 255), 0);
 
         p.Update();
 

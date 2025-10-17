@@ -32,7 +32,7 @@ internal class Particle : IParticle
     private float _radius = 1;
 
 
-    public Particle(float x, float y, Colour colour, float lifespan, Vector? velocity = null)
+    public Particle(float x, float y, Colour colour, float lifespan)
     {
         if (x  < 0 || y < 0)
         {
@@ -46,16 +46,9 @@ internal class Particle : IParticle
         }
         Lifespan = lifespan;
         Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
-
         _random = new Random();
-        if (velocity == null)
-        {
             Velocity = new Vector(0, (float)(_random.NextDouble() / 1) * (_max - _min) + _min);
-        }
-        else
-        {
-            Velocity = (Vector)velocity;
-        }
+
         ApplyGravity();
     }
 
