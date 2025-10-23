@@ -17,7 +17,23 @@ public class ExplosionPattern : IExplosionPattern
     private const float _minLaunchVelocity = -10f;
     private const float _maxLaunchVelocity = 10f;
 
-    public Vector ExplosionVelocity => throw new NotImplementedException();
+    public int NumberOfParticles { get; }
 
-    public Vector LaunchVelocity => throw new NotImplementedException();
+    public Vector ExplosionVelocity { get; }
+
+    public Vector LaunchVelocity { get; }
+
+    public ExplosionPattern()
+    {
+        _random = new Random();
+        NumberOfParticles = _random.Next(_minParticles, _maxParticles + 1);
+        ExplosionVelocity = new(CalculateExplosionVelocity(), CalculateExplosionVelocity());
+        LaunchVelocity = new(0, (float)(_random.NextDouble() / 1) * (_maxLaunchVelocity - _minLaunchVelocity) + _minLaunchVelocity);
+    }
+
+    // reduce code duplication since the random velocity will be needed for x and y components
+    private float CalculateExplosionVelocity()
+    {
+        return (float)(_random.NextDouble() / 1) * (_maxExplosionVelocity - _minExplosionVelocity) + _minExplosionVelocity;
+    }
 }
