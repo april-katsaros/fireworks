@@ -17,6 +17,8 @@ internal class Firework : IFirework
     {
         get
         {
+            if (_particles == null)
+            {
             _particles = new List<IParticle>();
             for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
             {
@@ -25,6 +27,7 @@ internal class Firework : IFirework
                 particle.ApplyGravity();
                 particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
                 _particles.Add(particle);
+            }
             }
             return _particles;
         }
