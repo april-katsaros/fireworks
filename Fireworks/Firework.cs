@@ -20,6 +20,7 @@ internal class Firework : IFirework
             _particles = new List<IParticle>();
             for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
             {
+                // TODO: unhardcode lifespan
                 IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, 75);
                 particle.ApplyGravity();
                 particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
