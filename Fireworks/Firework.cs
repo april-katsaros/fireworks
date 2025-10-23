@@ -12,7 +12,22 @@ internal class Firework : IFirework
 {
     public bool Exploded => Launcher.Done;
     public IParticle Launcher {  get; private set; }
-    public List<IParticle> Particles { get; private set; }
+    private List<IParticle> _particles = null;
+    public List<IParticle> Particles
+    {
+        get
+        {
+            _particles = new List<IParticle>();
+            for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
+            {
+                IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, 75);
+                particle.ApplyGravity();
+                particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
+                _particles.Add(particle);
+            }
+            return _particles;
+        }
+    }
     public IExplosionPattern ExplosionPattern { get; set; }
     private readonly Random _random;
     private const int _minLifespan = 25;
