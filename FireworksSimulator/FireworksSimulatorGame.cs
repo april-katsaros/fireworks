@@ -79,7 +79,7 @@ public class FireworksSimulatorGame : Game
         if (_customKeyboard.IsKeyClicked(Keys.Space))
         {
             // TODO: generate random colour for each firework
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(10, 10, new Colour(0, 0, 255), new ExplosionPattern()));
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, new Colour(0, 0, 255), new ExplosionPattern()));
         }
 
         // TODO: Add your update logic here
