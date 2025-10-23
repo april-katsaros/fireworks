@@ -38,7 +38,7 @@ internal class Firework : IFirework
     {
         _random = new Random();
         float x = (float)(_random.NextDouble() / 1 * width);
-        float y = 0;
+        float y = height;
         int lifespan = _random.Next(_minLifespan, _maxLifespan + 1);
         Launcher = new Particle(x, y, colour, lifespan);
         ExplosionPattern = explosionPattern;
