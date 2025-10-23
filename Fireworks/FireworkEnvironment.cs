@@ -10,22 +10,7 @@ public sealed class FireworkEnvironment
 {
     public List<IFirework> FireworksList { get; }
 
-    private static FireworkEnvironment _instance = null;
-
-    // implement singleton pattern since only one FireworkEnvironment will be needed per game
-    public static FireworkEnvironment Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                _instance = new FireworkEnvironment();
-            }
-            return _instance;
-        }
-    }
-
-    private FireworkEnvironment()
+    public FireworkEnvironment()
     {
         FireworksList = new List<IFirework>();
     }
