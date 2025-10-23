@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Fireworks;
 
-public class Firework : IFirework
+internal class Firework : IFirework
 {
     public bool Exploded { get; private set; }
 
