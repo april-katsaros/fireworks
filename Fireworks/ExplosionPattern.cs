@@ -9,7 +9,13 @@ namespace Fireworks;
 
 public class ExplosionPattern : IExplosionPattern
 {
-    public int NumberOfParticles => throw new NotImplementedException();
+    private readonly Random _random;
+    private const int _minParticles = 60;
+    private const int _maxParticles = 100;
+    private const float _minExplosionVelocity = 2f;
+    private const float _maxExplosionVelocity = 5f;
+    private const float _minLaunchVelocity = -10f;
+    private const float _maxLaunchVelocity = 10f;
 
     public Vector ExplosionVelocity => throw new NotImplementedException();
 
