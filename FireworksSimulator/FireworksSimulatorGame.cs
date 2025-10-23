@@ -95,7 +95,7 @@ public class FireworksSimulatorGame : Game
                 _screen.UnSet();
             }
         }
-
+        _fireworkEnvironment.Update();
         base.Update(gameTime);
     }
 
