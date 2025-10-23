@@ -95,25 +95,6 @@ public class FireworksSimulatorGame : Game
                 _screen.UnSet();
             }
         }
-        if (_customMouse.IsRightButtonClicked())
-        {
-            if (screenPosition != null) {
-                _screen.Set();
-                _rectangles.Add(ShapesFactory.CreateRectangle(screenPosition.Value.X, screenPosition.Value.Y, _width, _height, new Colour(0, 0, 255)));
-                _screen.UnSet();
-
-            }
-        }
-        if (_customMouse.IsMiddleButtonClicked())
-        {
-            _circles.Clear();
-            _rectangles.Clear();
-        }
-
-        foreach (var particle in _particles)
-        {
-            particle.Update();
-        }
 
         base.Update(gameTime);
     }
@@ -124,21 +105,16 @@ public class FireworksSimulatorGame : Game
         _screen.Set();
         GraphicsDevice.Clear(Color.CornflowerBlue);
         _shapesRenderer.Begin();
-        foreach (var circle in _circles)
+
+        foreach (var firework in _fireworks)
         {
-            _shapesRenderer.DrawShape(circle, 1f);
-        }
-        foreach (var particle in _particles)
-        {
-            if (!particle.Done)
+            _shapesRenderer.DrawShape(firework.Launcher.Circle, 1f);
+            foreach (var particle in firework.Particles)
             {
                 _shapesRenderer.DrawShape(particle.Circle, 1f);
             }
         }
-        foreach (var rectangle in _rectangles)
-        {
-            _shapesRenderer.DrawShape(rectangle, 1f);
-        }
+        
         _shapesRenderer.End();
         _screen.UnSet();
         _screen.Present(_spritesRenderer);
