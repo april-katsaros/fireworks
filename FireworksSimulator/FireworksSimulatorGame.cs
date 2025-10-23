@@ -27,6 +27,9 @@ public class FireworksSimulatorGame : Game
     private float _radius;
     private float _width;
     private float _height;
+    private FireworkEnvironment _fireworkEnvironment;
+    private List<IFirework> _fireworks;
+    private Texture2D _fadeTexture;
     public FireworksSimulatorGame()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -41,6 +44,8 @@ public class FireworksSimulatorGame : Game
         _width = 50;
         _height = 20;
         _radius = 12;
+        _fireworkEnvironment = new FireworkEnvironment();
+        _fireworks = _fireworkEnvironment.FireworksList;
     }
 
     protected override void Initialize()
