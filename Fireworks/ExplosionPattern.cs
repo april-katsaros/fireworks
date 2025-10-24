@@ -19,7 +19,13 @@ public class ExplosionPattern : IExplosionPattern
 
     public int NumberOfParticles { get; }
 
-    public Vector ExplosionVelocity { get; }
+    public Vector ExplosionVelocity
+    {
+        get
+        {
+            return new(CalculateExplosionVelocity(), CalculateExplosionVelocity());
+        }
+    }
 
     public Vector LaunchVelocity { get; }
 
@@ -27,7 +33,6 @@ public class ExplosionPattern : IExplosionPattern
     {
         _random = new Random();
         NumberOfParticles = _random.Next(_minParticles, _maxParticles + 1);
-        ExplosionVelocity = new(CalculateExplosionVelocity(), CalculateExplosionVelocity());
         LaunchVelocity = new(0, (float)(_random.NextDouble() / 1) * (_maxLaunchVelocity - _minLaunchVelocity) + _minLaunchVelocity);
     }
 
