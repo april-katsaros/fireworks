@@ -18,6 +18,7 @@ public class FireworkEnvironment
     public void AddFirework(IFirework f)
     {
         FireworksList.Add(f);
+        f.Launch();
     }
 
     public void Update()
