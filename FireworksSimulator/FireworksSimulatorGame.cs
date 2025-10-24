@@ -65,22 +65,12 @@ public class FireworksSimulatorGame : Game
         if (_customKeyboard.IsKeyClicked(Keys.Space))
         {
             // TODO: generate random colour for each firework
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, new Colour(0, 0, 255), new ExplosionPattern()));
-        }
+            _screen.Set();
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, new Colour(255, 0, 0), new ExplosionPattern()));
+            _screen.UnSet();
+        } 
 
         // TODO: Add your update logic here
-        _customMouse.Update();
-        Vector2? screenPosition = _customMouse.GetScreenPosition(_screen);
-        if (_customMouse.IsLeftButtonClicked())
-        {
-            if (screenPosition != null)
-            {
-                _screen.Set();
-                _circles.Add(ShapesFactory.CreateCircle(screenPosition.Value.X, screenPosition.Value.Y, _radius, new Colour(255, 0, 0)));
-                _particles.Add(ParticlesFactory.CreateParticle(screenPosition.Value.X, screenPosition.Value.Y, new Colour(255, 0, 0), 50));
-                _screen.UnSet();
-            }
-        }
         _fireworkEnvironment.Update();
         base.Update(gameTime);
     }
@@ -89,8 +79,9 @@ public class FireworksSimulatorGame : Game
     {
         // TODO: Add your drawing code here
         _screen.Set();
-        GraphicsDevice.Clear(Color.CornflowerBlue);
         _shapesRenderer.Begin();
+        _spritesRenderer.Begin(true);
+        _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
 
         foreach (var firework in _fireworks)
         {
@@ -100,15 +91,16 @@ public class FireworksSimulatorGame : Game
             }
             else
             {
-            foreach (var particle in firework.Particles)
-            {
+                foreach (var particle in firework.Particles)
+                {
                     _shapesRenderer.DrawShape(particle.Circle, 2f);
                 }
             }
         }
-        
+        _spritesRenderer.End();
         _shapesRenderer.End();
         _screen.UnSet();
+        _graphics.GraphicsDevice.Clear(Color.CornflowerBlue);
         _screen.Present(_spritesRenderer);
         base.Draw(gameTime);
     }
