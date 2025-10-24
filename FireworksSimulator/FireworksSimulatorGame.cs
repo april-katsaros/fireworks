@@ -19,14 +19,7 @@ public class FireworksSimulatorGame : Game
     private SpritesRenderer _spritesRenderer;
     private Screen _screen;
     private RenderTarget2D _renderTarget;
-    private CustomMouse _customMouse;
     private CustomKeyboard _customKeyboard;
-    private List<ICircle> _circles;
-    private List<IParticle> _particles;
-    private List<IRectangle> _rectangles;
-    private float _radius;
-    private float _width;
-    private float _height;
     private FireworkEnvironment _fireworkEnvironment;
     private List<IFirework> _fireworks;
     private Texture2D _fadeTexture;
@@ -36,14 +29,7 @@ public class FireworksSimulatorGame : Game
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
         Window.AllowUserResizing = true;
-        _customMouse = CustomMouse.Instance;
         _customKeyboard= CustomKeyboard.Instance;
-        _circles = new List<ICircle>();
-        _rectangles = new List<IRectangle>();
-        _particles = new List<IParticle>();
-        _width = 50;
-        _height = 20;
-        _radius = 12;
         _fireworkEnvironment = new FireworkEnvironment();
         _fireworks = _fireworkEnvironment.FireworksList;
     }
