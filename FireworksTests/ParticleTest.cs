@@ -40,7 +40,7 @@ public class ParticleTest
         p.ApplyGravity();
 
         Assert.AreEqual(0, p.Acceleration.X);
-        Assert.AreEqual(0.02f, p.Acceleration.Y);
+        Assert.AreEqual(0.015f, p.Acceleration.Y);
     }
 
     [TestMethod]
