@@ -34,8 +34,8 @@ internal class Firework : IFirework
     }
     public IExplosionPattern ExplosionPattern { get; set; }
     private readonly Random _random;
-    private const int _minLifespan = 25;
-    private const int _maxLifespan = 50;
+    private const int _minLifespan = 30;
+    private const int _maxLifespan = 45;
 
     public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
     {
