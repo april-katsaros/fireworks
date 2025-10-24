@@ -12,7 +12,7 @@ namespace Fireworks;
 internal class Particle : IParticle
 {
     public Colour Colour { get; }
-    public float Lifespan { get; private set; }
+    public int Lifespan { get; private set; }
 
     public Vector Acceleration { get; private set; }
 
@@ -32,7 +32,7 @@ internal class Particle : IParticle
     private float _radius = 1;
 
 
-    public Particle(float x, float y, Colour colour, float lifespan)
+    public Particle(float x, float y, Colour colour, int lifespan)
     {
         if (x  < 0 || y < 0)
         {
