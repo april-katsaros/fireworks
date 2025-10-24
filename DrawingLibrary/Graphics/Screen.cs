@@ -11,6 +11,7 @@ namespace DrawingLibrary.Graphics
 {
     public class Screen : IScreen
     {
+        public int Width => _renderTarget.GraphicsDevice.Viewport.Width;
         public int Height => _renderTarget.GraphicsDevice.Viewport.Height;
 
         public int Width => _renderTarget.GraphicsDevice.Viewport.Width;
