@@ -15,7 +15,7 @@ public class ExplosionPattern : IExplosionPattern
     private const float _minExplosionVelocity = -5f;
     private const float _maxExplosionVelocity = 5f;
     private const float _minLaunchVelocity = -10f;
-    private const float _maxLaunchVelocity = 10f;
+    private const float _maxLaunchVelocity = -15f;
 
     public int NumberOfParticles { get; }
 
