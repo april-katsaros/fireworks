@@ -70,6 +70,25 @@ internal class Firework : IFirework
 
     public void Update()
     {
-        
+        if (!Exploded)
+        {
+            Launcher.Update();
+            return;
+        }
+        int counter = 0;
+        // tried doing this with a foreach loop but couldn't remove since it would change what it's looping through mid loop
+        while (counter < Particles.Count)
+        {
+            IParticle particle = Particles[counter];
+            particle.Update();
+            // remove particle since once it's lifespan is done, it serves no purpose
+            if (particle.Done)
+            {
+                Particles.RemoveAt(counter);
+                // continue after removing prevents issue caused by foreach loop
+                continue;
+            }
+            counter++;
+        }
     }
 }

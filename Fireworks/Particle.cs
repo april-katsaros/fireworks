@@ -25,9 +25,6 @@ internal class Particle : IParticle
     public bool Done { get; private set; }
 
     private readonly Random _random;
-
-    private float _max = 10;
-    private float _min = -10;
     private float _frame = 1;
     private float _radius = 1;
 
@@ -47,7 +44,7 @@ internal class Particle : IParticle
         Lifespan = lifespan;
         Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
         _random = new Random();
-        Velocity = new Vector(0, (float)(_random.NextDouble() / 1) * (_max - _min) + _min);
+        Velocity = new Vector(0, 0);
 
         ApplyGravity();
     }
@@ -68,16 +65,12 @@ internal class Particle : IParticle
         if (Lifespan <= 0)
         {
             Done = true;
-        }
-        // check if particle no longer needs to be updated
-        if (Done)
-        {
             return;
         }
         Velocity = Acceleration * _frame + Velocity;
         Position += Velocity;
         _frame++;
-        Lifespan--;
         Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, _radius, Colour);
+        Lifespan--;
     }
 }
