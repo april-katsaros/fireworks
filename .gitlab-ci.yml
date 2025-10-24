@@ -14,7 +14,7 @@ build-release:
   stage: build
   script:
     - dotnet build -c Release
-    - dotnet publish Fireworks/Fireworks.csproj -c Release -r win-x64 --self-contained false -o artifacts
+    - dotnet publish FireworksSimulator/FireworksSimulator.csproj -c Release -r win-x64 --self-contained false -o artifacts
     - tar cf game.tar artifacts/
   artifacts:
     paths:
