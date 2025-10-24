@@ -66,7 +66,7 @@ public class FireworksSimulatorGame : Game
         {
             // TODO: generate random colour for each firework
             _screen.Set();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, new Colour(255, 0, 0), new ExplosionPattern()));
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
             _screen.UnSet();
         } 
 
