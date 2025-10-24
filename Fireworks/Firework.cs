@@ -3,9 +3,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
+[assembly: InternalsVisibleTo("FireworksTests")]
 namespace Fireworks;
 
 internal class Firework : IFirework
@@ -23,8 +25,7 @@ internal class Firework : IFirework
                 _particles = new List<IParticle>();
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
-                    // TODO: unhardcode lifespan
-                    IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, 50);
+                    IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, _random.Next(_minLifespan, _maxLifespan + 1));
                     particle.ApplyGravity();
                     particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
                     _particles.Add(particle);
