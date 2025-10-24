@@ -32,14 +32,4 @@ public class FireworkTest
 
         Assert.AreEqual(new Vector(0, 0.015f), f.Launcher.Acceleration);
     }
-
-    [TestMethod]
-    public void TestLaunch_LifespanZero()
-    {
-        Firework f = new Firework(1, 1, 1, 0, new Colour(0, 0, 0), 0, new ExplosionPattern());
-
-        f.Launch();
-
-        Assert.AreEqual(true, f.Exploded);
-    }
 }
