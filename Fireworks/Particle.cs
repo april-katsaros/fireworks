@@ -51,7 +51,7 @@ internal class Particle : IParticle
 
     public void ApplyGravity()
     {
-        Acceleration = new Vector(0, 0.02f);
+        Acceleration = new Vector(0, 0.015f);
     }
 
     public void ApplyVelocity(Vector velocity)

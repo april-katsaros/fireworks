@@ -20,23 +20,23 @@ internal class Firework : IFirework
         {
             if (_particles == null)
             {
-            _particles = new List<IParticle>();
-            for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
-            {
-                // TODO: unhardcode lifespan
+                _particles = new List<IParticle>();
+                for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
+                {
+                    // TODO: unhardcode lifespan
                     IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, 50);
-                particle.ApplyGravity();
-                particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
-                _particles.Add(particle);
+                    particle.ApplyGravity();
+                    particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
+                    _particles.Add(particle);
+                }
             }
-            }
-            return _particles;
+            return _particles; 
         }
     }
     public IExplosionPattern ExplosionPattern { get; set; }
     private readonly Random _random;
-    private const int _minLifespan = 30;
-    private const int _maxLifespan = 45;
+    private const int _minLifespan = 40;
+    private const int _maxLifespan = 50;
 
     public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
     {
