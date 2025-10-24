@@ -47,7 +47,7 @@ internal class Firework : IFirework
         ExplosionPattern = explosionPattern;
     }
 
-    public Firework(int width, int height, float x, float y, Colour colour, float lifespan, IExplosionPattern explosionPattern)
+    public Firework(int width, int height, float x, float y, Colour colour, int lifespan, IExplosionPattern explosionPattern)
     {
         _random = new Random();
         if (x < 0 || x > width || y < 0 || y > height)
