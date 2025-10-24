@@ -14,7 +14,7 @@ build-release:
   stage: build
   script:
     - dotnet build -c Release
-    - dotnet publish Fireworks/Fireworks.csproj -c Release -r win-x64 --self-contained false -o artifacts
+    - dotnet publish FireworksSimulator/FireworksSimulator.csproj -c Release -r win-x64 --self-contained false -o artifacts
     - tar cf game.tar artifacts/
   artifacts:
     paths:
@@ -25,7 +25,7 @@ build-release:
 Test:
   stage: test
   script:
-    - 'dotnet test --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"'
+    - 'dotnet test --test-adapter-path:. --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"'
   artifacts:
     when: always
     paths:

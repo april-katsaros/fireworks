@@ -19,34 +19,25 @@ public class FireworksSimulatorGame : Game
     private SpritesRenderer _spritesRenderer;
     private Screen _screen;
     private RenderTarget2D _renderTarget;
-    private CustomMouse _customMouse;
     private CustomKeyboard _customKeyboard;
-    private List<ICircle> _circles;
-    private List<IParticle> _particles;
-    private List<IRectangle> _rectangles;
-    private float _radius;
-    private float _width;
-    private float _height;
+    private FireworkEnvironment _fireworkEnvironment;
+    private List<IFirework> _fireworks;
+    private Texture2D _fadeTexture;
     public FireworksSimulatorGame()
     {
         _graphics = new GraphicsDeviceManager(this);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
         Window.AllowUserResizing = true;
-        _customMouse = CustomMouse.Instance;
         _customKeyboard= CustomKeyboard.Instance;
-        _circles = new List<ICircle>();
-        _rectangles = new List<IRectangle>();
-        _particles = new List<IParticle>();
-        _width = 50;
-        _height = 20;
-        _radius = 12;
+        _fireworkEnvironment = new FireworkEnvironment();
+        _fireworks = _fireworkEnvironment.FireworksList;
     }
 
     protected override void Initialize()
     {
         // TODO: Add your initialization logic here
-        _renderTarget = new RenderTarget2D(_graphics.GraphicsDevice, 640, 480);
+        _renderTarget = new RenderTarget2D(GraphicsDevice, 640, 480, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
         _screen = new Screen(_renderTarget);
         _shapesRenderer = new ShapesRenderer(_graphics.GraphicsDevice);
         _spritesRenderer = new SpritesRenderer(_graphics.GraphicsDevice);
@@ -56,6 +47,8 @@ public class FireworksSimulatorGame : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
+        _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
+        _fadeTexture.SetData(new[] { Color.White });
 
         // TODO: use this.Content to load your game content here
         
@@ -69,40 +62,16 @@ public class FireworksSimulatorGame : Game
             Exit();
 
         }
+        if (_customKeyboard.IsKeyClicked(Keys.Space))
+        {
+            // TODO: generate random colour for each firework
+            _screen.Set();
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
+            _screen.UnSet();
+        } 
 
         // TODO: Add your update logic here
-        _customMouse.Update();
-        Vector2? screenPosition = _customMouse.GetScreenPosition(_screen);
-        if (_customMouse.IsLeftButtonClicked())
-        {
-            if (screenPosition != null)
-            {
-                _screen.Set();
-                _circles.Add(ShapesFactory.CreateCircle(screenPosition.Value.X, screenPosition.Value.Y, _radius, new Colour(255, 0, 0)));
-                _particles.Add(ParticlesFactory.CreateParticle(screenPosition.Value.X, screenPosition.Value.Y, new Colour(255, 0, 0), 50));
-                _screen.UnSet();
-            }
-        }
-        if (_customMouse.IsRightButtonClicked())
-        {
-            if (screenPosition != null) {
-                _screen.Set();
-                _rectangles.Add(ShapesFactory.CreateRectangle(screenPosition.Value.X, screenPosition.Value.Y, _width, _height, new Colour(0, 0, 255)));
-                _screen.UnSet();
-
-            }
-        }
-        if (_customMouse.IsMiddleButtonClicked())
-        {
-            _circles.Clear();
-            _rectangles.Clear();
-        }
-
-        foreach (var particle in _particles)
-        {
-            particle.Update();
-        }
-
+        _fireworkEnvironment.Update();
         base.Update(gameTime);
     }
 
@@ -110,25 +79,28 @@ public class FireworksSimulatorGame : Game
     {
         // TODO: Add your drawing code here
         _screen.Set();
-        GraphicsDevice.Clear(Color.CornflowerBlue);
         _shapesRenderer.Begin();
-        foreach (var circle in _circles)
+        _spritesRenderer.Begin(true);
+        _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
+
+        foreach (var firework in _fireworks)
         {
-            _shapesRenderer.DrawShape(circle, 1f);
-        }
-        foreach (var particle in _particles)
-        {
-            if (!particle.Done)
+            if (!firework.Exploded)
             {
-                _shapesRenderer.DrawShape(particle.Circle, 1f);
+                _shapesRenderer.DrawShape(firework.Launcher.Circle, 6f);
+            }
+            else
+            {
+                foreach (var particle in firework.Particles)
+                {
+                    _shapesRenderer.DrawShape(particle.Circle, 2f);
+                }
             }
         }
-        foreach (var rectangle in _rectangles)
-        {
-            _shapesRenderer.DrawShape(rectangle, 1f);
-        }
+        _spritesRenderer.End();
         _shapesRenderer.End();
         _screen.UnSet();
+        _graphics.GraphicsDevice.Clear(Color.CornflowerBlue);
         _screen.Present(_spritesRenderer);
         base.Draw(gameTime);
     }

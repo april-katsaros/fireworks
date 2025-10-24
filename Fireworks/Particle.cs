@@ -12,7 +12,7 @@ namespace Fireworks;
 internal class Particle : IParticle
 {
     public Colour Colour { get; }
-    public float Lifespan { get; private set; }
+    public int Lifespan { get; private set; }
 
     public Vector Acceleration { get; private set; }
 
@@ -24,15 +24,12 @@ internal class Particle : IParticle
 
     public bool Done { get; private set; }
 
-    private Random _random;
-
-    private float _max = 10;
-    private float _min = -10;
+    private readonly Random _random;
     private float _frame = 1;
     private float _radius = 1;
 
 
-    public Particle(float x, float y, Colour colour, float lifespan, Vector? velocity = null)
+    public Particle(float x, float y, Colour colour, int lifespan)
     {
         if (x  < 0 || y < 0)
         {
@@ -46,27 +43,20 @@ internal class Particle : IParticle
         }
         Lifespan = lifespan;
         Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
-
         _random = new Random();
-        if (velocity == null)
-        {
-            Velocity = new Vector(0, (float)(_random.NextDouble() / 1) * (_max - _min) + _min);
-        }
-        else
-        {
-            Velocity = (Vector)velocity;
-        }
+        Velocity = new Vector(0, 0);
+
         ApplyGravity();
     }
 
     public void ApplyGravity()
     {
-        Acceleration = new Vector(0, 0.02f);
+        Acceleration = new Vector(0, 0.015f);
     }
 
     public void ApplyVelocity(Vector velocity)
     {
-        Position += velocity;
+        Velocity += velocity;
     }
 
     public void Update()
@@ -75,16 +65,12 @@ internal class Particle : IParticle
         if (Lifespan <= 0)
         {
             Done = true;
-        }
-        // check if particle no longer needs to be updated
-        if (Done)
-        {
             return;
         }
-        ApplyVelocity(Velocity);
         Velocity = Acceleration * _frame + Velocity;
+        Position += Velocity;
         _frame++;
-        Lifespan--;
         Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, _radius, Colour);
+        Lifespan--;
     }
 }

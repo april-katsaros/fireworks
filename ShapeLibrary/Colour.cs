@@ -5,6 +5,7 @@ public struct Colour
     public int Red { get; }
     public int Green { get; }
     public int Blue { get; }
+    private static Random _random => new Random();
 
     public Colour(int red, int green, int blue)
     {
@@ -25,6 +26,16 @@ public struct Colour
             throw new ArgumentOutOfRangeException("Blue value must be between 0 and 255");
         }
         Blue = blue;
+    }
+
+    private static int GetRandomValue()
+    {
+        return _random.Next(0, 255 + 1);
+    }
+
+    public static Colour GetRandomColour()
+    {
+        return new Colour(GetRandomValue(), GetRandomValue(), GetRandomValue());
     }
 
     public static Colour operator +(Colour c1, Colour c2)

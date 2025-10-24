@@ -11,9 +11,9 @@ namespace DrawingLibrary.Graphics
 {
     public class Screen : IScreen
     {
+        public int Width => _renderTarget.GraphicsDevice.Viewport.Width;
         public int Height => _renderTarget.GraphicsDevice.Viewport.Height;
 
-        public int Width => _renderTarget.GraphicsDevice.Viewport.Width;
         private double _aspectRatio;
         private RenderTarget2D _renderTarget;
         private bool _isSet;
@@ -21,7 +21,7 @@ namespace DrawingLibrary.Graphics
         public Screen(RenderTarget2D renderTarget)
         {
             _renderTarget = renderTarget;
-            _aspectRatio = renderTarget.Width / renderTarget.Height;
+            _aspectRatio = Width / Height;
         }
 
         public Rectangle CalculateDestinationRectangle()
@@ -39,7 +39,7 @@ namespace DrawingLibrary.Graphics
                 yCoord = 0;
             }
             else
-            {
+            { 
                 scaledWidth = Width;
                 scaledHeight = (int)(Width / _aspectRatio);
                 xCoord = 0;
