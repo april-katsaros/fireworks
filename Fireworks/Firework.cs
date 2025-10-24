@@ -12,7 +12,8 @@ internal class Firework : IFirework
 {
     public bool Exploded => Launcher.Done;
     public IParticle Launcher {  get; private set; }
-    private List<IParticle> _particles = null;
+    // lazy instantiation since the particles are only needed once the explosion occurs
+    private List<IParticle>? _particles = null;
     public List<IParticle> Particles
     {
         get
@@ -23,7 +24,7 @@ internal class Firework : IFirework
             for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
             {
                 // TODO: unhardcode lifespan
-                IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, 75);
+                    IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, 50);
                 particle.ApplyGravity();
                 particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
                 _particles.Add(particle);
