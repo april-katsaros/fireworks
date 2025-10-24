@@ -40,7 +40,7 @@ internal class Firework : IFirework
     public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
     {
         _random = new Random();
-        float x = (float)(_random.NextDouble() / 1 * width);
+        float x = (float)_random.NextDouble() * width;
         float y = height;
         int lifespan = _random.Next(_minLifespan, _maxLifespan + 1);
         Launcher = new Particle(x, y, colour, lifespan);
