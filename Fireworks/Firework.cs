@@ -22,7 +22,7 @@ internal class Firework : IFirework
         {
             if (_particles == null)
             {
-                _particles = new List<IParticle>();
+                _particles = new List<IParticle>(ExplosionPattern.NumberOfParticles);
                 for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
                 {
                     IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, _random.Next(_minLifespan, _maxLifespan + 1));
