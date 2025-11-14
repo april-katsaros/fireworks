@@ -82,7 +82,7 @@ public class FireworksSimulatorGame : Game
             _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
             _screen.UnSet();
         }
-        if (_customKeyboard.IsKeyClicked(Keys.T))
+        if (_customKeyboard.IsKeyClicked(Keys.H))
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
