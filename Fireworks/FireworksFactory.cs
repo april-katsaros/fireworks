@@ -13,4 +13,8 @@ public class FireworksFactory
     {
         return new Firework(width, height, colour, explosionPattern);
     }
+    public static IFirework CreateFirework(int width, int height, float x, float y, Colour colour, int lifespan, IExplosionPattern explosionPattern)
+    {
+        return new Firework(width, height, x, y, colour, lifespan, explosionPattern);
+    }
 }
