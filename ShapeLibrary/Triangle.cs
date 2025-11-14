@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ShapeLibrary;
+
+internal class Triangle : IShape
+{
+    public float X { get; }
+    public float Y { get; }
+    public float Base { get; }
+    public float Height { get; }
+    private List<Vector>? _vertices = null;
+    public List<Vector> Vertices
+    {
+        get
+        {
+            if (_vertices == null)
+            {
+                Vector v0 = new Vector(X, Y);
+                Vector v1 = new Vector(X + Base / 2, Y + Height);
+                Vector v2 = new Vector(X - Base / 2, Y + Height);
+            }
+            return _vertices;
+        }
+    }
+
+    public Colour Colour { get; }
+
+    public Triangle(float x, float y, float baseLength, float height, Colour colour)
+    {
+        X = x;
+        Y = y;
+        if (baseLength <= 0 || height <= 0)
+        {
+            throw new ArgumentOutOfRangeException("Width and height of the rectangle cannot be 0");
+        }
+        Base = baseLength;
+        Height = height;
+        Colour = colour;
+    }
+}

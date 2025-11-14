@@ -17,7 +17,7 @@ internal class Rectangle : IRectangle
 
     public float Height { get; }
 
-    private List<Vector> _vertices = null;
+    private List<Vector>? _vertices = null;
 
     public List<Vector> Vertices
     {
