@@ -37,7 +37,7 @@ internal class Triangle : ITriangle
         Y = y;
         if (baseLength <= 0 || height <= 0)
         {
-            throw new ArgumentOutOfRangeException("Width and height of the rectangle cannot be 0");
+            throw new ArgumentOutOfRangeException("Base and height of the triangle cannot be less than 1");
         }
         Base = baseLength;
         Height = height;
