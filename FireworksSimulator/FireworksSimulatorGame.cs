@@ -92,12 +92,10 @@ public class FireworksSimulatorGame : Game
         if (_customKeyboard.IsKeyClicked(Keys.L))
         {
             _screen.Set();
-            Colour colour1 = Colour.GetRandomColour();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width / 2, _screen.Height, colour1, 35, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour1))));
-            Colour colour2 = Colour.GetRandomColour();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width / 4, _screen.Height, colour2, 35, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour2))));
-            Colour colour3 = Colour.GetRandomColour();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width / 4 + _screen.Width / 2, _screen.Height, colour3, 35, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour3))));
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, 0, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(10, -8)));
+            Colour colour = Colour.GetRandomColour();
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width / 2, _screen.Height, colour, 35, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(-10, -8)));
             _screen.UnSet();
         }
 
