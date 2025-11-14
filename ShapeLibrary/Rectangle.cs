@@ -25,10 +25,14 @@ internal class Rectangle : IRectangle
         {
             if (_vertices == null)
             {
-                Vector v0 = new Vector(X, Y);
-                Vector v1 = new Vector(X + Width, Y);
-                Vector v2 = new Vector(X + Width, Y + Height);
-                Vector v3 = new Vector(X, Y + Height);
+                //Vector v0 = new Vector(X, Y);
+                //Vector v1 = new Vector(X + Width, Y);
+                //Vector v2 = new Vector(X + Width, Y + Height);
+                //Vector v3 = new Vector(X, Y + Height);
+                Vector v0 = new Vector(X - Width / 2, Y - Height / 2);
+                Vector v1 = new Vector(X + Width / 2, Y - Height / 2);
+                Vector v2 = new Vector(X + Width / 2, Y + Height) / 2;
+                Vector v3 = new Vector(X - Width / 2, Y + Height / 2);
 
                 _vertices = new List<Vector>() { v0, v1, v2, v3 };
             }
