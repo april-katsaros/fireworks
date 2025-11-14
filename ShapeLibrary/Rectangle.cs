@@ -44,7 +44,7 @@ internal class Rectangle : IRectangle
         Y = y;
         if (width <= 0 || height <= 0)
         {
-            throw new ArgumentOutOfRangeException("Width and height of the rectangle cannot be 0");
+            throw new ArgumentOutOfRangeException("Width and height of the rectangle cannot be less than 1");
         }
         Width = width;
         Height = height;
