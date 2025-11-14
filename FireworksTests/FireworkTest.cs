@@ -30,6 +30,6 @@ public class FireworkTest
 
         f.Launch();
 
-        Assert.AreEqual(new Vector(0, 0.015f), f.Launcher.Acceleration);
+        Assert.AreEqual(new Vector(0, 0.012f), f.Launcher.Acceleration);
     }
 }

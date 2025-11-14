@@ -6,10 +6,13 @@
 3. Run Fireworks application (.exe)
 
 ## Controls
-- Space Bar - Launch new Firework
-- Esc - Quit game
+- Space Bar: Launch basic firework
+- R: Launch rectangle shaped firework
+- C: Launch circle shaped firework
+- Esc: Quit game
 
 ## Features
 - Resizable screen
 - Infinite firework spawning
 - Randomly generated firework colours, launch location, and velocity
+- Three different fireworks to choose from!
