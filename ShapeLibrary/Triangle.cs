@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ShapeLibrary;
 
-internal class Triangle : IShape
+internal class Triangle : ITriangle
 {
     public float X { get; }
     public float Y { get; }
