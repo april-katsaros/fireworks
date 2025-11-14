@@ -19,7 +19,7 @@ public interface ITriangle : IShape
     /// <summary>
     /// The base of the triangle
     /// </summary>
-    public float Width { get; }
+    public float Base { get; }
     /// <summary>
     /// The height of the triangle
     /// </summary>
