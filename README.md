@@ -1,4 +1,4 @@
-# Fireworks
+# Fireworks Simulation
 
 ## How to Run
 1. Download game.tar from the repo
@@ -12,6 +12,7 @@
 - H: Launch triangle shaped firework
 - L: Launch fireworks display
 - Esc: Quit game
+- Q: Enter queue mode (see further controls in Queue Mode section)
 
 ## Features
 - Resizable screen
@@ -19,3 +20,13 @@
 - Randomly generated firework colours, launch location, and explosion
 - Four different fireworks to choose from!
 - Fireworks display featuring diagonally launched fireworks
+- Newly implemented queue mode!
+
+### Queue Mode
+- Press Q to enter queue mode
+- Press Q again to exit queue mode without launching fireworks
+- Click Space Bar, R, C, or H to add that corresponding firework to the queue
+- *NOTE: L to launch fireworks display is disabled in queue mode*
+- *NOTE: The queue is limited to 5 fireworks. Any further key presses will not be added.*
+- Press Right Click to remove last firework from queue
+- Press Enter to launch all fireworks in the queue and exit queue mode
