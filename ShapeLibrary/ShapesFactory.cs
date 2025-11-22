@@ -16,4 +16,8 @@ public class ShapesFactory
     {
         return new Rectangle(x, y, width, height, colour);
     }
+    public static ITriangle CreateTriangle (float x, float y, float baseLength, float height, Colour colour)
+    {
+        return new Triangle(x, y, baseLength, height, colour);
+    }
 }

@@ -9,10 +9,13 @@
 - Space Bar: Launch basic firework
 - R: Launch rectangle shaped firework
 - C: Launch circle shaped firework
+- H: Launch triangle shaped firework
+- L: Launch fireworks display
 - Esc: Quit game
 
 ## Features
 - Resizable screen
 - Infinite firework spawning
-- Randomly generated firework colours, launch location, and velocity
-- Three different fireworks to choose from!
+- Randomly generated firework colours, launch location, and explosion
+- Four different fireworks to choose from!
+- Fireworks display featuring diagonally launched fireworks

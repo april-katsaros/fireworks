@@ -82,6 +82,22 @@ public class FireworksSimulatorGame : Game
             _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
             _screen.UnSet();
         }
+        if (_customKeyboard.IsKeyClicked(Keys.H))
+        {
+            _screen.Set();
+            Colour colour = Colour.GetRandomColour();
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
+            _screen.UnSet();
+        }
+        if (_customKeyboard.IsKeyClicked(Keys.L))
+        {
+            _screen.Set();
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, 0, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(10, -8)));
+            Colour colour = Colour.GetRandomColour();
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width / 2, _screen.Height, colour, 35, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(-10, -8)));
+            _screen.UnSet();
+        }
 
         // TODO: Add your update logic here
         _fireworkEnvironment.Update();
