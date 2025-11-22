@@ -74,7 +74,10 @@ public class FireworksSimulatorGame : Game
         if (CustomKeyboard.Instance.IsKeyClicked(Keys.Space))
         {
             _screen.Set();
-            if (_isQueueEnabled) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
+            }
             else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
             _screen.UnSet();
         }
@@ -82,7 +85,10 @@ public class FireworksSimulatorGame : Game
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            if (_isQueueEnabled) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
+            }
             else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
             _screen.UnSet();
         }
@@ -90,7 +96,10 @@ public class FireworksSimulatorGame : Game
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            if (_isQueueEnabled) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            }
             else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
             _screen.UnSet();
         }
@@ -98,12 +107,15 @@ public class FireworksSimulatorGame : Game
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            if (_isQueueEnabled) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
+            }
             else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
             _screen.UnSet();
         }
 
-        if (CustomKeyboard.Instance.IsKeyClicked(Keys.L))
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.L) && !_isQueueEnabled)
         {
             _screen.Set();
             _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, 0, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(10, -8)));
@@ -124,7 +136,9 @@ public class FireworksSimulatorGame : Game
             {
                 _fireworkEnvironment.AddFirework(firework);
             }
+            _isQueueEnabled = false;
         }
+
         // TODO: Add your update logic here
         _fireworkEnvironment.Update();
         base.Update(gameTime);
