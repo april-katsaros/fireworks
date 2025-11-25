@@ -19,9 +19,10 @@ public class FireworksSimulatorGame : Game
     private SpritesRenderer _spritesRenderer;
     private Screen _screen;
     private RenderTarget2D _renderTarget;
-    private CustomKeyboard _customKeyboard;
     private FireworkEnvironment _fireworkEnvironment;
     private List<IFirework> _fireworks;
+    private List<IFirework> _queue;
+    private bool _isQueueEnabled;
     private Texture2D _fadeTexture;
     public FireworksSimulatorGame()
     {
@@ -29,9 +30,9 @@ public class FireworksSimulatorGame : Game
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
         Window.AllowUserResizing = true;
-        _customKeyboard= CustomKeyboard.Instance;
         _fireworkEnvironment = new FireworkEnvironment();
         _fireworks = _fireworkEnvironment.FireworksList;
+        _queue = new List<IFirework>(5);
     }
 
     protected override void Initialize()
@@ -56,40 +57,65 @@ public class FireworksSimulatorGame : Game
 
     protected override void Update(GameTime gameTime)
     {
-        _customKeyboard.Update();
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || _customKeyboard.IsKeyClicked(Keys.Escape))
+        CustomKeyboard.Instance.Update();
+        CustomMouse.Instance.Update();
+        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || CustomKeyboard.Instance.IsKeyClicked(Keys.Escape))
         {
             Exit();
 
         }
-        if (_customKeyboard.IsKeyClicked(Keys.Space))
+
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.Q))
+        {
+            _isQueueEnabled = !_isQueueEnabled;
+            _queue.Clear();
+        }
+
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.Space))
         {
             _screen.Set();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
+            }
+            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
             _screen.UnSet();
         }
-        if (_customKeyboard.IsKeyClicked(Keys.R))
-        {
-            _screen.Set();
-            Colour colour = Colour.GetRandomColour();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
-            _screen.UnSet();
-        }
-        if (_customKeyboard.IsKeyClicked(Keys.C))
-        {
-            _screen.Set();
-            Colour colour = Colour.GetRandomColour();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
-            _screen.UnSet();
-        }
-        if (_customKeyboard.IsKeyClicked(Keys.H))
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.R))
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
+            }
+            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
             _screen.UnSet();
         }
-        if (_customKeyboard.IsKeyClicked(Keys.L))
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.C))
+        {
+            _screen.Set();
+            Colour colour = Colour.GetRandomColour();
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            }
+            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            _screen.UnSet();
+        }
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.H))
+        {
+            _screen.Set();
+            Colour colour = Colour.GetRandomColour();
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
+            }
+            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
+            _screen.UnSet();
+        }
+
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.L) && !_isQueueEnabled)
         {
             _screen.Set();
             _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, 0, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(10, -8)));
@@ -97,6 +123,20 @@ public class FireworksSimulatorGame : Game
             _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width / 2, _screen.Height, colour, 35, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
             _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, Colour.GetRandomColour(), 35, new DiagonalExplosionPattern(-10, -8)));
             _screen.UnSet();
+        }
+
+        if (CustomMouse.Instance.IsRightButtonClicked() && _isQueueEnabled && _queue.Count > 0)
+        {
+            _queue.RemoveAt(_queue.Count - 1);
+        }
+
+        if (CustomKeyboard.Instance.IsKeyClicked(Keys.Enter))
+        {
+            foreach (var firework in _queue)
+            {
+                _fireworkEnvironment.AddFirework(firework);
+            }
+            _isQueueEnabled = false;
         }
 
         // TODO: Add your update logic here
