@@ -1,16 +1,20 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
+﻿using DrawingLib.Graphics;
 using DrawingLibrary.Graphics;
 using DrawingLibrary.Input;
-using DrawingLib.Graphics;
+using Fireworks;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using Fireworks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FireworksSimulator;
 
+// any code related to displaying text on screen was implemented following theses tutorials:
+// https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Draw_Text.html
+// https://docs.monogame.net/articles/getting_started/tools/mgcb.html
 public class FireworksSimulatorGame : Game
 {
     private GraphicsDeviceManager _graphics;
@@ -24,6 +28,9 @@ public class FireworksSimulatorGame : Game
     private List<IFirework> _queue;
     private bool _isQueueEnabled;
     private Texture2D _fadeTexture;
+    private SpriteFont _font;
+    private Vector2 _fontPosition;
+
     public FireworksSimulatorGame()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -48,6 +55,8 @@ public class FireworksSimulatorGame : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
+        _font = Content.Load<SpriteFont>("QueueFont");
+        _fontPosition = new Vector2(110, _screen.Height - 25);
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
         _fadeTexture.SetData(new[] { Color.White });
 
@@ -136,6 +145,7 @@ public class FireworksSimulatorGame : Game
             {
                 _fireworkEnvironment.AddFirework(firework);
             }
+            _queue.Clear();
             _isQueueEnabled = false;
         }
 
@@ -151,6 +161,16 @@ public class FireworksSimulatorGame : Game
         _shapesRenderer.Begin();
         _spritesRenderer.Begin(true);
         _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
+
+        if (_isQueueEnabled)
+        {
+            _spriteBatch.Begin();
+            string message = "Queue Size: " + _queue.Count;
+            Vector2 FontOrigin = _font.MeasureString(message) / 2;
+            _spriteBatch.DrawString(_font, message, _fontPosition, Color.Red,
+                0, FontOrigin, 1.0f, SpriteEffects.None, 0.5f);
+            _spriteBatch.End();
+        }
 
         foreach (var firework in _fireworks)
         {
