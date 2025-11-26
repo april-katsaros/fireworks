@@ -45,7 +45,7 @@ public class FireworksSimulatorGame : Game
     protected override void Initialize()
     {
         // TODO: Add your initialization logic here
-        _renderTarget = new RenderTarget2D(GraphicsDevice, 640, 480, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
+        _renderTarget = new RenderTarget2D(GraphicsDevice, 800, 480, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
         _screen = new Screen(_renderTarget);
         _shapesRenderer = new ShapesRenderer(_graphics.GraphicsDevice);
         _spritesRenderer = new SpritesRenderer(_graphics.GraphicsDevice);
