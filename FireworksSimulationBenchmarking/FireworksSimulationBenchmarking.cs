@@ -9,6 +9,7 @@ public class FireworksSimulationBenchmarking
     public static void Main(string[] args)
     {
         List<int> fireworksNums = [50, 100, 500];
+        Console.ReadLine();
         foreach (var num in fireworksNums)
         {
             Bench(() => RunProgram(num), num);
