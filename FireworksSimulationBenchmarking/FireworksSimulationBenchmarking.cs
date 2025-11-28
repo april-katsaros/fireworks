@@ -8,34 +8,45 @@ public class FireworksSimulationBenchmarking
 {
     public static void Main(string[] args)
     {
-        Bench(() =>
+        List<int> fireworksNums = [50, 100, 500];
+        foreach (var num in fireworksNums)
         {
-            const int NUM_FIREWORKS = 500; 
-            FireworkEnvironment env = new FireworkEnvironment();
-            
-            for (int i = 0; i < NUM_FIREWORKS; i++)
-            {
-                Colour colour = new Colour(255, 0, 0);
-                env.AddFirework(FireworksFactory.CreateFirework(640, 480, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
-                while (env.FireworksList.Count > 0)
-                {
-                    env.Update();
-                }
-            }
-
-        });
+            Bench(() => RunProgram(num), num);
+        }
     }
 
-    static void Bench(Action action)
+    static void RunProgram(int numFireworks)
     {
-        Stopwatch stopwatch = new Stopwatch();
-        stopwatch.Start();
+        FireworkEnvironment env = new FireworkEnvironment();
+            
+        for (int i = 0; i < numFireworks; i++)
+        {
+            Colour colour = new Colour(255, 0, 0);
+            env.AddFirework(FireworksFactory.CreateFirework(640, 480, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            while (env.FireworksList.Count > 0)
+            {
+                env.Update();
+            }
+        }
+    }
+
+    static void Bench(Action action, int numFireworks)
+    {
+        Stopwatch entireSW = new Stopwatch();
+        Stopwatch partialSW = new Stopwatch();
+        entireSW.Start();
         const int NUM_RUNS = 100;
         for (int i = 0; i <= NUM_RUNS; i++)
         {
+            partialSW.Reset();
+            partialSW.Start();
             action?.Invoke();
+            partialSW.Stop();
+            Console.WriteLine($"Run {i + 1} - Time for {numFireworks} fireworks: {partialSW.ElapsedMilliseconds}ms");
         }
-        stopwatch.Stop();
-        Console.Write($"Average time: {stopwatch.ElapsedMilliseconds / NUM_RUNS}ms");
+        entireSW.Stop();
+        Console.WriteLine("---------------------------------------------------------------------------------------");
+        Console.WriteLine($"Average time for {numFireworks} fireworks: {entireSW.ElapsedMilliseconds / NUM_RUNS}ms");
+        Console.WriteLine("---------------------------------------------------------------------------------------\n");
     }
 }
