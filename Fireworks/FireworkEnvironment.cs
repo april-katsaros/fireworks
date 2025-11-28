@@ -23,9 +23,17 @@ public class FireworkEnvironment
 
     public void Update()
     {
-        foreach (var firework in FireworksList)
+        Clear();
+        int counter = 0;
+        while (counter < FireworksList.Count)
         {
-            firework.Update();
+            FireworksList[counter].Update();
+            if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count == 0)
+            {
+                FireworksList.RemoveAt(counter);
+                continue;
+            }
+            counter++;
         }
     }
 
