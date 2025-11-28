@@ -12,6 +12,7 @@ public class FireworksSimulationBenchmarking
         foreach (var num in fireworksNums)
         {
             Bench(() => RunProgram(num), num);
+            Console.ReadLine();
         }
     }
 
@@ -38,7 +39,7 @@ public class FireworksSimulationBenchmarking
         const int NUM_RUNS = 100;
         for (int i = 0; i <= NUM_RUNS; i++)
         {
-            partialSW.Reset();
+            partialSW.Restart();
             partialSW.Start();
             action?.Invoke();
             partialSW.Stop();
