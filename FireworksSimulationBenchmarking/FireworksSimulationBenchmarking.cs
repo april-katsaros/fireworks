@@ -35,16 +35,16 @@ public class FireworksSimulationBenchmarking
     static void Bench(Action action, int numFireworks)
     {
         Stopwatch entireSW = new Stopwatch();
-        Stopwatch partialSW = new Stopwatch();
+        //Stopwatch partialSW = new Stopwatch();
         entireSW.Start();
         const int NUM_RUNS = 100;
-        for (int i = 0; i <= NUM_RUNS; i++)
+        for (int i = 0; i < NUM_RUNS; i++)
         {
-            partialSW.Restart();
-            partialSW.Start();
+            //partialSW.Restart();
+            //partialSW.Start();
             action?.Invoke();
-            partialSW.Stop();
-            Console.WriteLine($"Run {i + 1} - Time for {numFireworks} fireworks: {partialSW.ElapsedMilliseconds}ms");
+            //partialSW.Stop();
+            //Console.WriteLine($"Run {i + 1} - Time for {numFireworks} fireworks: {partialSW.ElapsedMilliseconds}ms");
         }
         entireSW.Stop();
         Console.WriteLine("---------------------------------------------------------------------------------------");
