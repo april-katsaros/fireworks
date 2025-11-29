@@ -54,8 +54,6 @@ if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count ==
 }
 ```
 
-
-
 ## Performance
 *NOTE: Changes are compounded, so the before results are the results from the change above it*
 
@@ -88,7 +86,8 @@ if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count ==
 
 **Explanation of results**
 - Slight performance improvements across the board
-- 
+- Greater performance increase for more fireworks
+- First entry doesn't change much since it'll always take time to build for the first time
 
 ### Particle.ctor change
 
@@ -109,6 +108,7 @@ if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count ==
 
 **Explanation of results**
 - Decent performance improvements within the larger number of fireworks
+- Fewer fireworks doesn't change as much since the constructor is being called fewer times so the change doesn't affect it as much
 
 ### Abandoned changes
 - Fireworks.get_Particles()
@@ -117,7 +117,6 @@ if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count ==
     - I believe this is because what was because a single iteration wasn't taking many resources
     - Since the iteration was somewhat simple, the overhead of using Parallel.For() decreased the performance
     - All I did for a very very minor increase was set ExplosionPattern.NumberOfParticles in a variable since it was being called multiple times
-
 
 - FireworkEnvironment.Update()
     - A lot of resources were being used for updating
