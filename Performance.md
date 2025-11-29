@@ -18,6 +18,19 @@
     I would just change the firework that is being created.
 
 ### Exercise 2
+
+- Particle.Update()
+*Line 72*
+```
+Circle = ShapeFactory.CreateCircle(Position.X, Position.Y, _radius, _colour);
+```
+
+- Particle.ctor
+*Line 46*
+```
+_random = new Random();
+```
+
 - Firework.get_Particles()
 *Line 26*
 ```
@@ -41,17 +54,7 @@ if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count ==
 }
 ```
 
-- Particle.Update()
-*Line 72*
-```
-Circle = ShapeFactory.CreateCircle(Position.X, Position.Y, _radius, _colour);
-```
 
-- Particle.ctor
-- *Line 46*
-```
-_random = new Random();
-```
 
 ## Performance
 *NOTE: Changes are compounded, so the before results are the results from the change above it*
@@ -113,3 +116,9 @@ _random = new Random();
     - This increases times for every entry
     - I believe this is because what was because a single iteration wasn't taking many resources
     - Since the iteration was somewhat simple, the overhead of using Parallel.For() decreased the performance
+    - All I did for a very very minor increase was set ExplosionPattern.NumberOfParticles in a variable since it was being called multiple times
+
+
+- FireworkEnvironment.Update()
+    - A lot of resources were being used for updating
+    - I couldn't find anyway to improve the performance
