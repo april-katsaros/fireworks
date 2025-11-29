@@ -25,8 +25,6 @@
 
 ## Performance
 
-### Particle.Update() changes
-
 *BEFORE*
 | Number of Fireworks | Debug Time (ms) | Release Time (ms) |
 | ------------------- | --------------- | ----------------- |
@@ -34,9 +32,22 @@
 | 100                 | 20              | 5                 |
 | 500                 | 103             | 17                |
 
-*AFTER*
+### Particle.Update() changes
+
+*AFTER (added more entries for moving forward)*
 | Number of Fireworks | Debug Time (ms) | Release Time (ms) |
 | ------------------- | --------------- | ----------------- |
-| 50                  | 10              | 6                 |
-| 100                 | 20              | 2                 |
-| 500                 | 92              | 10                |
+| 50                  | 9               | 6                 |
+| 100                 | 18              | 2                 |
+| 500                 | 94              | 9                 |
+| 750                 | 140             | 14                |
+| 1000                | 194             | 19                |
+
+**Changed code**
+- Move Circle's Center each update instead of creating a new circle
+- Update ICircle and IShape interfaces to allow for Center and Vertices to be set in Particle class
+
+**Explanation of changes**
+- Creating a new Circle on each update is unnecessary since we won't be changing all of the properties
+- The Center is the only real property change, so this is all I updated
+- I set Vertices to null so that we may leverage lazy instantiation to recalculate them when necessary

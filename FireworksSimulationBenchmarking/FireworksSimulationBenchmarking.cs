@@ -8,12 +8,13 @@ public class FireworksSimulationBenchmarking
 {
     public static void Main(string[] args)
     {
-        List<int> fireworksNums = [50, 100, 500];
+        List<int> fireworksNums = [50, 100, 500, 750, 1000];
         Console.ReadLine();
         foreach (var num in fireworksNums)
         {
-            Bench(() => RunProgram(num), num);
+            Console.WriteLine($"Press any key to begin benchmarking for {num} fireworks:");
             Console.ReadLine();
+            Bench(() => RunProgram(num), num);
         }
     }
 
@@ -37,6 +38,7 @@ public class FireworksSimulationBenchmarking
         Stopwatch entireSW = new Stopwatch();
         //Stopwatch partialSW = new Stopwatch();
         entireSW.Start();
+        Console.WriteLine("Benchmarking has begun! Please wait for results...");
         const int NUM_RUNS = 100;
         for (int i = 0; i < NUM_RUNS; i++)
         {
