@@ -19,9 +19,15 @@
 
 ### Exercise 2
 - Firework.get_Particles()
-*Line 28*
+*Line 26*
 ```
-IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, _random.Next(_minLifespan, _maxLifespan + 1));
+for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
+{
+    IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, _random.Next(_minLifespan, _maxLifespan + 1));
+    particle.ApplyGravity();
+    particle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
+    _particles.Add(particle);
+}
 ```
 
 - FireworkEnvironment.Update()
@@ -48,6 +54,7 @@ _random = new Random();
 ```
 
 ## Performance
+*NOTE: Changes are compounded, so the before results are the results from the change above it*
 
 *BEFORE*
 | Number of Fireworks | Debug Time (ms) | Release Time (ms) |
@@ -75,3 +82,34 @@ _random = new Random();
 - Creating a new Circle on each update is unnecessary since we won't be changing all of the properties
 - The Center is the only real property change, so this is all I updated
 - I set Vertices to null so that we may leverage lazy instantiation to recalculate them when necessary
+
+**Explanation of results**
+- Slight performance improvements across the board
+- 
+
+### Particle.ctor change
+
+*AFTER*
+| Number of Fireworks | Debug Time (ms) | Release Time (ms) |
+| ------------------- | --------------- | ----------------- |
+| 50                  | 10              | 6                 |
+| 100                 | 18              | 1                 |
+| 500                 | 89              | 7                 |
+| 750                 | 124             | 11                |
+| 1000                | 178             | 15                |
+
+**Changed code**
+- Simply removed _random field and instantiation
+
+**Explanation of changes**
+- This line was using unnecessary resources since the field was never even being used, so it was an easy decision to remove it
+
+**Explanation of results**
+- Decent performance improvements within the larger number of fireworks
+
+### Abandoned changes
+- Fireworks.get_Particles()
+    - Tried improving the performance by using Parallel.For()
+    - This increases times for every entry
+    - I believe this is because what was because a single iteration wasn't taking many resources
+    - Since the iteration was somewhat simple, the overhead of using Parallel.For() decreased the performance
