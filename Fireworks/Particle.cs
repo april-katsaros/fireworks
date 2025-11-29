@@ -24,7 +24,6 @@ internal class Particle : IParticle
 
     public bool Done { get; private set; }
 
-    private readonly Random _random;
     private float _frame = 1;
     private float _radius = 1;
 
@@ -43,7 +42,6 @@ internal class Particle : IParticle
         }
         Lifespan = lifespan;
         Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
-        _random = new Random();
         Velocity = new Vector(0, 0);
         ApplyGravity();
     }
