@@ -24,3 +24,19 @@
 - FireworkEnvironment.Update()
 
 ## Performance
+
+### Particle.Update() changes
+
+*BEFORE*
+| Number of Fireworks | Debug Time (ms) | Release Time (ms) |
+| ------------------- | --------------- | ----------------- |
+| 50                  | 10              | 6                 |
+| 100                 | 20              | 5                 |
+| 500                 | 103             | 17                |
+
+*AFTER*
+| Number of Fireworks | Debug Time (ms) | Release Time (ms) |
+| ------------------- | --------------- | ----------------- |
+| 50                  | 10              | 6                 |
+| 100                 | 20              | 2                 |
+| 500                 | 92              | 10                |
