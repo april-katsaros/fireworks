@@ -34,6 +34,10 @@ internal class Rectangle : IRectangle
             }
             return _vertices;
         }
+        set
+        {
+            _vertices = value;
+        }
     }
 
     public Colour Colour { get; }

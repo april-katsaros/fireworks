@@ -45,7 +45,6 @@ internal class Particle : IParticle
         Circle = ShapesFactory.CreateCircle(x, y, _radius, colour);
         _random = new Random();
         Velocity = new Vector(0, 0);
-
         ApplyGravity();
     }
 
@@ -70,7 +69,15 @@ internal class Particle : IParticle
         Velocity = Acceleration * _frame + Velocity;
         Position += Velocity;
         _frame++;
-        Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, _radius, Colour);
+        // instead of creating a new circle each time the position moves, simply move the center to the new position and set vertices to null so they may be rebuilt
+        // this change required for the ICircle and IShape interfaces to be changed so that the center and vertices may be changed in the Particle class
+        MoveCenter(Position.X, Position.Y);
         Lifespan--;
+    }
+
+    public void MoveCenter(float x, float y)
+    {
+        Circle.Center = new Vector((float)x, (float)y);
+        Circle.Vertices = null;
     }
 }

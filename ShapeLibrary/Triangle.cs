@@ -27,6 +27,11 @@ internal class Triangle : ITriangle
             }
             return _vertices;
         }
+
+        set
+        {
+            _vertices = value;
+        }
     }
 
     public Colour Colour { get; }

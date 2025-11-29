@@ -11,12 +11,12 @@ namespace ShapeLibrary;
 internal class Circle : ICircle
 {
     public float Radius { get; }
-    public Vector Center { get; }
+    public Vector Center { get; set;  }
     private const double _angle = 2 * Math.PI;
     private const int _numOfPoints = 36;
 
     public Colour Colour { get; }
-    private List<Vector> _vertices = null;
+    private List<Vector>? _vertices = null;
     public List<Vector> Vertices
     {
         get
@@ -35,6 +35,11 @@ internal class Circle : ICircle
             }
             return _vertices;
         }
+
+        set
+        {
+            _vertices = value;
+        }
     }
 
     public Circle(float x, float y, float radius, Colour colour)
@@ -46,5 +51,11 @@ internal class Circle : ICircle
         }
         Radius = radius;
         Colour = colour;
+    }
+
+    public void Move(float x, float y)
+    {
+        Center = new Vector((float)x, (float)y);
+        Vertices = null;
     }
 }
