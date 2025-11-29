@@ -19,9 +19,33 @@
 
 ### Exercise 2
 - Firework.get_Particles()
-- Firework.Update()
-- Particle.Update()
+*Line 28*
+```
+IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, _random.Next(_minLifespan, _maxLifespan + 1));
+```
+
 - FireworkEnvironment.Update()
+*Line 30*
+```
+FireworksList[counter].Update();
+if (FireworksList[counter].Exploded && FireworksList[counter].Particles.Count == 0)
+{
+    FireworksList.RemoveAt(counter);
+    continue;
+}
+```
+
+- Particle.Update()
+*Line 72*
+```
+Circle = ShapeFactory.CreateCircle(Position.X, Position.Y, _radius, _colour);
+```
+
+- Particle.ctor
+- *Line 46*
+```
+_random = new Random();
+```
 
 ## Performance
 
