@@ -80,47 +80,33 @@ public class FireworksSimulatorGame : Game
             _queue.Clear();
         }
 
+        IFirework firework = null;
+
         if (CustomKeyboard.Instance.IsKeyClicked(Keys.Space))
         {
             _screen.Set();
-            if (_isQueueEnabled)
-            {
-                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
-            }
-            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern()));
-            _screen.UnSet();
+            firework = FireworksFactory.CreateFirework(_screen.Width, _screen.Height, Colour.GetRandomColour(), new ExplosionPattern());
+            _screen.Set();
         }
         if (CustomKeyboard.Instance.IsKeyClicked(Keys.R))
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            if (_isQueueEnabled)
-            {
-                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
-            }
-            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour))));
+            firework = FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateRectangle(0, 0, 5, 2, colour)));
             _screen.UnSet();
         }
         if (CustomKeyboard.Instance.IsKeyClicked(Keys.C))
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            if (_isQueueEnabled)
-            {
-                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
-            }
-            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour))));
+            firework = FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateCircle(0, 0, 5, colour)));
             _screen.UnSet();
         }
         if (CustomKeyboard.Instance.IsKeyClicked(Keys.H))
         {
             _screen.Set();
             Colour colour = Colour.GetRandomColour();
-            if (_isQueueEnabled)
-            {
-                if (_queue.Count < 5) _queue.Add(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
-            }
-            else _fireworkEnvironment.AddFirework(FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour))));
+            firework = FireworksFactory.CreateFirework(_screen.Width, _screen.Height, colour, new ShapeExplosionPattern(ShapesFactory.CreateTriangle(0, 0, 5, 5, colour)));
             _screen.UnSet();
         }
 
@@ -134,6 +120,15 @@ public class FireworksSimulatorGame : Game
             _screen.UnSet();
         }
 
+        if (firework != null)
+        {
+            if (_isQueueEnabled)
+            {
+                if (_queue.Count < 5) _queue.Add(firework);
+            }
+            else _fireworkEnvironment.AddFirework(firework);
+        }
+
         if (CustomMouse.Instance.IsRightButtonClicked() && _isQueueEnabled && _queue.Count > 0)
         {
             _queue.RemoveAt(_queue.Count - 1);
@@ -141,9 +136,9 @@ public class FireworksSimulatorGame : Game
 
         if (CustomKeyboard.Instance.IsKeyClicked(Keys.Enter))
         {
-            foreach (var firework in _queue)
+            foreach (var f in _queue)
             {
-                _fireworkEnvironment.AddFirework(firework);
+                _fireworkEnvironment.AddFirework(f);
             }
             _queue.Clear();
             _isQueueEnabled = false;
