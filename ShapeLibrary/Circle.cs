@@ -23,7 +23,7 @@ internal class Circle : ICircle
         {
             if (_vertices == null)
             {
-                _vertices = new List<Vector>();
+                _vertices = new List<Vector>(_numOfPoints);
                 double q = _angle / _numOfPoints;
                 for (int i = 0; i < _numOfPoints; i++)
                 {
