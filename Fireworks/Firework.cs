@@ -1,4 +1,5 @@
-﻿using ShapeLibrary;
+﻿using Microsoft.Win32.SafeHandles;
+using ShapeLibrary;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,8 +23,10 @@ internal class Firework : IFirework
         {
             if (_particles == null)
             {
-                _particles = new List<IParticle>(ExplosionPattern.NumberOfParticles);
-                for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
+                int numParticles = ExplosionPattern.NumberOfParticles;
+                _particles = new List<IParticle>(numParticles);
+
+                for (int i = 0; i < numParticles; i++)
                 {
                     IParticle particle = ParticlesFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, _random.Next(_minLifespan, _maxLifespan + 1));
                     particle.ApplyGravity();
